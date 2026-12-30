@@ -1,0 +1,22 @@
+# Ethos simulators (created by the Ethos VS Code extension / deploys)
+simulators/
+
+# built packages
+dist/
+
+# deploy logs (e.g. i18n-unresolved.json)
+.vscode/logs/
+
+# Claude Code: share settings.json (it enables the ethos-tools plugin), nothing else
+.claude/*
+!.claude/settings.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# compiled Lua left by copying to a simulator by hand
+*.luac
+
+.DS_Store

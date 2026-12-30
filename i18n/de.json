@@ -1,15 +1,88 @@
 {
+  "mix": {
+    "throttle": "Gas",
+    "butterfly": "Butterfly",
+    "airbrake": "Bremsklappen",
+    "camber": "Wölbklappen",
+    "ailerons": "Querruder",
+    "elevators": "Höhe",
+    "rudders": "Seite",
+    "flaps": "Klappen",
+    "snaproll": "Snaproll",
+    "other": "Mischer",
+    "cut": "Motor aus",
+    "hold": "Gas halten"
+  },
+  "action": {
+    "weight": "Gewicht",
+    "offset": "Offset",
+    "curve": "Kurve",
+    "differential": "Diff.",
+    "slow": "Langsam",
+    "trim": "Trimmung",
+    "offsetValue": "Offset "
+  },
+  "input": {
+    "up": "Eingang -100 %",
+    "mid": "Eingang 0 %",
+    "down": "Eingang +100 %"
+  },
+  "state": {
+    "nothing": "nichts erkannt",
+    "unreadable": "nicht lesbar"
+  },
+  "use": {
+    "controls": "steuert",
+    "on": "an",
+    "active": "aktiv",
+    "logic": "Logik",
+    "phase": "Phase ",
+    "timer": "Timer ",
+    "logicNumber": "Logik "
+  },
+  "timer": {
+    "start": "Start",
+    "stop": "Stopp",
+    "reset": "Reset"
+  },
+  "fs": {
+    "off": "aus",
+    "on": "ein",
+    "offTitle": "Aus",
+    "onTitle": "Ein"
+  },
+  "button": {
+    "switches": "Schalter",
+    "controls": "Geber",
+    "edit": "Bearbeiten",
+    "next": "Weiter",
+    "done": "Fertig"
+  },
+  "view": {
+    "noPhoto": "Foto fehlt",
+    "hint": "Schalter bewegen oder antippen",
+    "oldFirmware": "Mischer erst ab Ethos 26.2.2 lesbar",
+    "reading": "liest Modell ...",
+    "empty": " ohne Eintrag",
+    "tooSmall": "Schalterplan: Vollbild wählen"
+  },
+  "place": {
+    "title": "Auf dem Foto antippen: "
+  },
+  "edit": {
+    "name": "Name",
+    "note": "Notiz",
+    "up": "Oben",
+    "mid": "Mitte",
+    "down": "Unten",
+    "title": " beschriften",
+    "empty": "leer = automatisch"
+  },
+  "menu": {
+    "place": "Punkte auf dem Foto setzen",
+    "rescan": "Modell neu einlesen"
+  },
   "project": {
-    "name": "Mein Projekt"
-  },
-  "widget": {
-    "source": "Quelle",
-    "configure": "Quelle konfigurieren"
-  },
-  "tool": {
-    "greeting": "Begrüßung",
-    "say_it": "Ausgeben",
-    "print": "Drucken",
-    "default_greeting": "Hallo Ethos"
+    "name": "Schalterplan"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "manifestVersion": 1,
+  "name": "Schalterplan",
+  "key": "de.ferrano.schalterplan",
+  "version": "0.3.0",
+  "introduction": "Zeigt die Schalterbelegung des Modells auf einem Bild des Senders. Shows the switch assignments of a model on a picture of the radio.",
+  "releaseNotes": {
+    "format": "markdown",
+    "content": "## 0.3.0\n- Erste Veröffentlichung"
+  },
+  "folder": "schalter",
+  "files": [
+    "main.lua",
+    "foto/*"
+  ]
+}

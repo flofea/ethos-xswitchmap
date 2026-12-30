@@ -1,9 +1,9 @@
 {
-  "ethos.board": "X20S",
-  "ethos.protocol": "FCC",
-  "ethos.release": "nightly26",
+  "ethos.board": "X20RS",
+  "ethos.protocol": "EU",
+  "ethos.release": "26.2.2",
   "ethos.simulatorsFolder": "simulators",
-  "ethos.deploy.language": "en",
+  "ethos.deploy.language": "de",
   "files.exclude": {
     "**/__pycache__": true
   }

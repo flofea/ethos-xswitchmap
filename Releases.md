@@ -1,10 +1,12 @@
-# 0.1.0
+# 0.3.0
 
-First release of myproject.
+Erste Veröffentlichung / first release.
 
-- Value widget with source selection
-- Settings tool
-- English and German translations
+- Liest Mischer, Flugphasen, logische Schalter und Timer aus (Mischer und Flugphasen ab Ethos 26.2.2)
+- Name, Text je Stellung und Notiz direkt im Widget eingeben
+- Eigenes Foto des Senders mit frei setzbaren Punkten
+- Für X18 (480x320) und X20RS (800x480), Deutsch und Englisch
+- Eigene Daten liegen in `LOGS:/schalterplan/` und überstehen Updates
 
 ***
 

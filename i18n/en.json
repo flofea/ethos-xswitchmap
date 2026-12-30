@@ -1,15 +1,88 @@
 {
+  "mix": {
+    "throttle": "Throttle",
+    "butterfly": "Butterfly",
+    "airbrake": "Airbrakes",
+    "camber": "Camber",
+    "ailerons": "Ailerons",
+    "elevators": "Elevator",
+    "rudders": "Rudder",
+    "flaps": "Flaps",
+    "snaproll": "Snap roll",
+    "other": "Mix",
+    "cut": "Motor cut",
+    "hold": "Throttle hold"
+  },
+  "action": {
+    "weight": "Weight",
+    "offset": "Offset",
+    "curve": "Curve",
+    "differential": "Diff.",
+    "slow": "Slow",
+    "trim": "Trim",
+    "offsetValue": "Offset "
+  },
+  "input": {
+    "up": "Input -100 %",
+    "mid": "Input 0 %",
+    "down": "Input +100 %"
+  },
+  "state": {
+    "nothing": "nothing found",
+    "unreadable": "not readable"
+  },
+  "use": {
+    "controls": "controls",
+    "on": "on",
+    "active": "active",
+    "logic": "Logic",
+    "phase": "Flight mode ",
+    "timer": "Timer ",
+    "logicNumber": "Logic "
+  },
+  "timer": {
+    "start": "start",
+    "stop": "stop",
+    "reset": "reset"
+  },
+  "fs": {
+    "off": "off",
+    "on": "on",
+    "offTitle": "Off",
+    "onTitle": "On"
+  },
+  "button": {
+    "switches": "Switches",
+    "controls": "Pots, FS",
+    "edit": "Edit",
+    "next": "Next",
+    "done": "Done"
+  },
+  "view": {
+    "noPhoto": "No photo",
+    "hint": "Move or tap a switch",
+    "oldFirmware": "Mixes need Ethos 26.2.2",
+    "reading": "reading model ...",
+    "empty": " without entry",
+    "tooSmall": "Switch plan: use full screen"
+  },
+  "place": {
+    "title": "Tap on the photo: "
+  },
+  "edit": {
+    "name": "Name",
+    "note": "Note",
+    "up": "Up",
+    "mid": "Middle",
+    "down": "Down",
+    "title": " labels",
+    "empty": "empty = automatic"
+  },
+  "menu": {
+    "place": "Place points on the photo",
+    "rescan": "Read model again"
+  },
   "project": {
-    "name": "My project"
-  },
-  "widget": {
-    "source": "Source",
-    "configure": "Configure a source"
-  },
-  "tool": {
-    "greeting": "Greeting",
-    "say_it": "Say it",
-    "print": "Print",
-    "default_greeting": "Hello Ethos"
+    "name": "Switch plan"
   }
 }

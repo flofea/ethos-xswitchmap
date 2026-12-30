@@ -74,6 +74,6 @@ Das Projekt nutzt das [Ethos Lua VS Code template](https://github.com/FrSkyRC/et
 
 ## Lizenz
 
-[MIT](LICENSE) für das Widget. Ausgenommen sind das Senderfoto in `bilder/` und die Projektwerkzeuge aus dem FrSky-Template (`.vscode/`, `.github/`, `bin/`).
+[MIT](LICENSE) für das Widget. Ausgenommen sind das Senderfoto in `bilder/` (Foto: flofea) und die Projektwerkzeuge aus dem FrSky-Template (`.vscode/`, `.github/`, `bin/`).
 
 Kein offizielles FrSky-Projekt. FrSky und Ethos sind Marken ihrer Inhaber.

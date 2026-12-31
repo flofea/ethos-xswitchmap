@@ -10,7 +10,7 @@
 
 ![Schalterplan auf der X18](docs/x18-de.png)
 
-*Simulator-Screenshots mit einem Testmodell, der Sender ist eine Fotomontage. Die X18 zeigt nur, was das Widget selbst ausgelesen hat.*
+*Simulator-Screenshots mit einem Testmodell, der Sender ist eine Fotomontage. Senderfotos: © FrSky. Die X18 zeigt nur, was das Widget selbst ausgelesen hat.*
 
 ## Funktionen
 
@@ -58,4 +58,4 @@ Der Code liegt in `src/schalter/`, die Texte in `i18n/`. Ein Tag wie `release/1.
 
 ## Lizenz
 
-Die Kennungen sind aus der Schrift [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) gezeichnet (SIL Open Font License). Das Widget (`src/`, `i18n/`, `docs/`) steht unter der [MIT-Lizenz](LICENSE), ausgenommen die Senderfotos in `docs/` (Fotos: flofea). FrSky, X18 und X20RS sind Namen von FrSky, dies ist kein offizielles FrSky-Projekt. Die Werkzeuge zum Bauen und Übertragen (`.vscode/`, `bin/`, `.github/`) stammen aus dem oben verlinkten FrSky-Template.
+Die Kennungen sind aus der Schrift [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) gezeichnet (SIL Open Font License). Das Widget (`src/`, `i18n/`, `docs/`) steht unter der [MIT-Lizenz](LICENSE), ausgenommen die Senderfotos in `docs/` (Fotos: © FrSky). FrSky, X18 und X20RS sind Namen von FrSky, dies ist kein offizielles FrSky-Projekt. Die Werkzeuge zum Bauen und Übertragen (`.vscode/`, `bin/`, `.github/`) stammen aus dem oben verlinkten FrSky-Template.

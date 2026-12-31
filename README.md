@@ -10,7 +10,7 @@
 
 ![Switch plan on the X18](docs/x18-en.png)
 
-*Simulator screenshots with a test model, the radio is a photo montage. The X18 shows only what the widget read from the model.*
+*Simulator screenshots with a test model, the radio is a photo montage. Radio photos: © FrSky. The X18 shows only what the widget read from the model.*
 
 ## Features
 
@@ -56,4 +56,4 @@ The code is in `src/schalter/`, the texts are in `i18n/`. A tag such as `release
 
 ## License
 
-The letters are drawn from the [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) typeface (SIL Open Font License). The widget (`src/`, `i18n/`, `docs/`) is released under the [MIT License](LICENSE), except for the radio photos shown in `docs/` (photos: flofea). FrSky, X18 and X20RS are names of FrSky; this is not an official FrSky project. The build and deploy tooling (`.vscode/`, `bin/`, `.github/`) comes from the FrSky template linked above.
+The letters are drawn from the [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) typeface (SIL Open Font License). The widget (`src/`, `i18n/`, `docs/`) is released under the [MIT License](LICENSE), except for the radio photos shown in `docs/` (photos: © FrSky). FrSky, X18 and X20RS are names of FrSky; this is not an official FrSky project. The build and deploy tooling (`.vscode/`, `bin/`, `.github/`) comes from the FrSky template linked above.

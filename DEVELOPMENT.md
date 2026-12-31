@@ -1,4 +1,4 @@
-# Entwicklung (Anleitung aus dem Ethos Lua VS Code template)
+# Development (guide from the Ethos Lua VS Code template)
 
 A ready-to-use VS Code project for writing **FrSky Ethos Lua scripts**: press ▶ to deploy to the Ethos simulator or to a radio on USB, read the radio's `print()` output live, translate your script into several languages, and publish installable release zips from a git tag.
 

@@ -1,79 +1,79 @@
 <div align="center">
 
-<img src="bilder/titel_x20rs.png" alt="FrSky X20RS, auf dem Display läuft das Widget Schalterplan" width="640">
+<img src="images/hero_x20rs.png" alt="FrSky X20RS with the Switch plan widget on its display" width="640">
 
-# Schalterplan
+# Switch plan
 
-**Welcher Schalter macht was? Das Widget für FrSky Ethos zeigt es auf dem Bild deines Senders.**
+**Which switch does what? This FrSky Ethos widget shows it on a picture of your radio.**
 
 [![CI](https://github.com/flofea/ethos-xswitchmap/actions/workflows/ci.yml/badge.svg)](https://github.com/flofea/ethos-xswitchmap/actions/workflows/ci.yml)
-[![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-blue.svg)](LICENSE)
-![Ethos ab 26.1](https://img.shields.io/badge/Ethos-ab%2026.1-7ab800.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Ethos 26.1 or newer](https://img.shields.io/badge/Ethos-26.1%2B-7ab800.svg)
 
 </div>
 
-Schalter bewegen, und er leuchtet auf dem Bild auf. Darunter steht, was er in jeder Stellung tut. Das Widget liest die Belegung aus dem Modell, eigene Namen ergänzt du direkt am Sender.
+Move a switch and it lights up on the picture. Below it you see what each position does. The widget reads the assignments from the model, and you can add your own names right on the radio.
 
-*English: a widget that shows the switch assignments of the current model on a picture of your radio. German and English versions are built from the same source.*
+The widget is available in English and German (where it is called "Schalterplan").
 
-## So sieht es aus
+## Screenshots
 
-| Übersicht | Beschriften |
+| Overview | Labelling a switch |
 | --- | --- |
-| ![Alle Schalter mit Name und aktueller Stellung](bilder/widget_x20rs.png) | ![Eingabe von Name, Stellungen und Notiz](bilder/bearbeiten.png) |
+| ![All switches with name and current position](images/widget_x20rs.png) | ![Entering a name, position texts and a note](images/edit_x20rs.png) |
 
-Auf der X18, hier auf Englisch und mit der mitgelieferten Zeichnung statt eines Fotos:
+On the X18, showing only what the widget read from the model:
 
-![Schalterplan auf der X18](bilder/x18_en.png)
+![Switch plan on the X18](images/widget_x18.png)
 
-Alle Bilder zeigen ein Testmodell im Ethos-Simulator. Im Titelbild ist der Screenshot in das Foto eingesetzt.
+All screenshots show a test model in the Ethos simulator. In the title picture, the screenshot was placed into the photo.
 
-## Was es kann
+## Features
 
-- **Automatisch auslesen:** Mischer, Raten, Flugphasen, logische Schalter und Timer
-- **Live anzeigen:** Der bewegte Schalter und seine aktuelle Stellung sind markiert
-- **Selbst beschriften:** Name, Text je Stellung und Notiz, gespeichert je Modellname
-- **Eigenes Foto:** Bild deines Senders einsetzen und die Schalter darauf antippen
-- **Potis, Schieber und Funktionstasten** auf einer zweiten Seite
+- **Reads the model:** mixes, rates, flight modes, logic switches and timers
+- **Live view:** highlights the switch you moved and its current position
+- **Your own labels:** a name, a text for each position and a note, saved per model name
+- **Your own photo:** use a picture of your radio and tap the switches on it
+- **Pots, sliders and function switches** on a second page
 
-## Voraussetzungen
+## Compatibility
 
-| Sender | Display | Stand |
+| Radio | Display | Status |
 | --- | --- | --- |
-| X20RS | 800x480 | im Simulator getestet |
-| X18 | 480x320 | im Simulator getestet |
+| X20RS | 800x480 | tested in the simulator |
+| X18 | 480x320 | tested in the simulator |
 
-| Quelle | Automatisch lesbar |
+| Source | Read automatically |
 | --- | --- |
-| Logische Schalter, Timer | ab Ethos 26.1 |
-| Mischer, Flugphasen | ab Ethos 26.2.2 |
-| Spezialfunktionen, Variablen | nein, dafür gibt es keine Lua-Schnittstelle |
+| Logic switches, timers | Ethos 26.1 or newer |
+| Mixes, flight modes | Ethos 26.2.2 or newer |
+| Special functions, variables | no, Ethos has no Lua interface for them |
 
 > [!IMPORTANT]
-> „Nichts erkannt“ heißt nicht, dass ein Schalter frei ist. Das Widget ist eine Gedächtnisstütze und ersetzt keine Prüfung des Modells vor dem Flug. Auf einem echten Sender ist es noch nicht getestet.
+> "Nothing found" does not mean that a switch is unused. The widget is a memory aid and does not replace checking your model before a flight. It has not been tested on a real radio yet.
 
-## Installieren
+## Installation
 
-1. Unter [Releases](https://github.com/flofea/ethos-xswitchmap/releases) die Datei `schalter-<version>-de.zip` laden. Solange dort noch nichts liegt, baust du sie mit `python bin/package/build_package.py --lang de` selbst.
-2. In der FrSky Suite: **Lua Library → Install from local .zip**.
-3. Am Sender einen Screen im Vollbild ohne Rand anlegen und das Widget **Schalterplan** wählen.
+1. Download `schalter-<version>-en.zip` from [Releases](https://github.com/flofea/ethos-xswitchmap/releases). Until the first release is out, build it yourself with `python bin/package/build_package.py --lang en`.
+2. In FrSky Suite, choose **Lua Library → Install from local .zip**.
+3. On the radio, add a borderless full-screen page and select the **Switch plan** widget.
 
-## Eigenes Foto einsetzen
+## Using your own photo
 
-Mitgeliefert wird eine neutrale Zeichnung. So kommt dein Sender aufs Display:
+The widget comes with a neutral drawing. To see your own radio instead:
 
-1. Sender gerade von vorn fotografieren und auf höchstens 400 Pixel Breite verkleinern. Größere Bilder passen auf der X18 eventuell nicht in den Speicher.
-2. Als `x18.jpg` oder `x20rs.jpg` (auch `.png`) nach `LOGS:/schalterplan/foto/` kopieren.
-3. Zweimal ENTER drücken, **Punkte auf dem Foto setzen** wählen und die Schalter der Reihe nach antippen.
+1. Take a photo straight from the front and scale it down to 400 pixels wide or less. Larger images may not fit into the X18's memory.
+2. Copy it to `LOGS:/schalterplan/foto/` as `x18.jpg` or `x20rs.jpg` (`.png` works too).
+3. Press ENTER twice, choose **Place points on the photo** and tap the switches one after the other.
 
-Beschriftungen, Fotos und Punkte liegen in `LOGS:/schalterplan/` und bleiben bei Updates erhalten.
+Labels, photos and points are stored in `LOGS:/schalterplan/` and are kept when you update the widget.
 
-## Mitentwickeln
+## Development
 
-Das Projekt nutzt das [Ethos Lua VS Code template](https://github.com/FrSkyRC/ethos-lua-vscode-template). Einrichtung, Deploy und Releases stehen in [ENTWICKLUNG.md](ENTWICKLUNG.md).
+This project uses the [Ethos Lua VS Code template](https://github.com/FrSkyRC/ethos-lua-vscode-template). Setup, deployment and releases are described in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## Lizenz
+## License
 
-[MIT](LICENSE) für das Widget. Ausgenommen sind das Senderfoto in `bilder/` (Foto: flofea) und die Projektwerkzeuge aus dem FrSky-Template (`.vscode/`, `.github/`, `bin/`).
+[MIT](LICENSE) for the widget. This does not cover the radio photos in `images/` (photos: flofea) or the project tooling from the FrSky template (`.vscode/`, `.github/`, `bin/`).
 
-Kein offizielles FrSky-Projekt. FrSky und Ethos sind Marken ihrer Inhaber.
+This is not an official FrSky project. FrSky and Ethos are trademarks of their respective owners.

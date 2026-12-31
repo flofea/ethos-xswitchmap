@@ -4,13 +4,13 @@
 
 **Switch plan** shows which switch does what, on a picture of your radio. For **FrSky Ethos** radios: X18 (480x320) and X20RS (800x480).
 
-<p align="center"><img src="docs/x20rs-en.webp" width="640" alt="Switch plan on an X20RS"></p>
+<p align="center"><img src="docs/x20rs-en.gif" width="640" alt="Animation: switches are moved on an X20RS, the widget shows their function"></p>
 
 ![Overview of all switches](docs/overview-en.png)
 
 ![Switch plan on the X18](docs/x18-en.png)
 
-*Simulator screenshots with a test model, the radio is a photo montage. Radio photos: © FrSky. The X18 shows only what the widget read from the model.*
+*Simulator screenshots with a test model, the animated radio is a photo montage. Radio photos: © FrSky. The X18 shows only what the widget read from the model.*
 
 ## Features
 

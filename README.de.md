@@ -4,13 +4,13 @@
 
 **Schalterplan** zeigt auf einem Bild deines Senders, welcher Schalter was macht. Für die X18 (480x320) und die X20RS (800x480).
 
-<p align="center"><img src="docs/x20rs-de.webp" width="640" alt="Schalterplan auf einer X20RS"></p>
+<p align="center"><img src="docs/x20rs-de.gif" width="640" alt="Animation: Schalter an einer X20RS werden bewegt, das Widget zeigt ihre Funktion"></p>
 
 ![Übersicht aller Schalter](docs/uebersicht-de.png)
 
 ![Schalterplan auf der X18](docs/x18-de.png)
 
-*Simulator-Screenshots mit einem Testmodell, der Sender ist eine Fotomontage. Senderfotos: © FrSky. Die X18 zeigt nur, was das Widget selbst ausgelesen hat.*
+*Simulator-Screenshots mit einem Testmodell, der animierte Sender ist eine Fotomontage. Senderfotos: © FrSky. Die X18 zeigt nur, was das Widget selbst ausgelesen hat.*
 
 ## Funktionen
 

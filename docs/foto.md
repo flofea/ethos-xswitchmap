@@ -12,10 +12,10 @@ Mitgeliefert wird eine neutrale Zeichnung. Mit einem eigenen Foto siehst du dein
 
 | Sender | Dateiname | Anzeigegröße |
 |---|---|---|
-| X18, X18S, X18SE | `x18.jpg` oder `x18.png` | bis 180 x 149 Pixel |
-| X20RS | `x20rs.jpg` oder `x20rs.png` | bis 314 x 254 Pixel |
+| X18, X18S, X18SE | `x18.jpg` oder `x18.png` | bis 200 x 234 Pixel |
+| X20RS | `x20rs.jpg` oder `x20rs.png` | bis 340 x 352 Pixel |
 
-- Die Anzeigegröße gilt für „Vollbild randlos“. Am schärfsten wird das Bild, wenn du es genau so hoch machst.
+- Die Anzeigegröße gilt für „Vollbild randlos“. Am schärfsten wird das Bild, wenn du es genau so breit machst.
 - PNG mit transparentem Hintergrund passt sich dem hellen und dunklen Design an.
 - Ein Foto mit 800 Pixeln Breite war der X18 im Simulator zu groß für den Speicher, das Bild blieb leer.
 
@@ -38,7 +38,7 @@ Liegen JPG und PNG gleichzeitig dort, nimmt das Widget das JPG.
 
 Danebengetippt? Einfach noch einmal tippen, bevor du auf **Weiter** gehst.
 
-Schalter, die auf dem Foto nicht zu sehen sind, überspringst du. Ohne Punkt fehlt nur die Linie zum Bild, die Karte funktioniert normal.
+Schalter, die auf dem Foto nicht zu sehen sind, überspringst du. Ohne Punkt fehlt nur die Linie zum Bild, die Anzeige funktioniert normal.
 
 > Bewege danach jeden Schalter einmal und prüf, ob der richtige aufleuchtet. Bei den hinteren Schaltern SE bis SH verwechselt man innen und außen leicht.
 

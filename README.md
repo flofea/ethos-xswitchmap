@@ -16,6 +16,7 @@
 
 - **Reads the model:** mixes, rates, flight modes, logic switches and timers
 - **Live view:** the switch you move lights up on the picture, with the function of each position below
+- **Colors by function:** motor, flight mode, mix, timer and your own labels, in dark and light
 - **Your own labels:** name, text for each position and a note, entered on the radio
 - **Your own photo:** use a picture of your radio and tap the switches on it
 - Second page for pots, sliders and function switches, English and German
@@ -55,4 +56,4 @@ The code is in `src/schalter/`, the texts are in `i18n/`. A tag such as `release
 
 ## License
 
-The widget (`src/`, `i18n/`, `docs/`) is released under the [MIT License](LICENSE), except for the radio photos shown in `docs/` (photos: flofea). FrSky, X18 and X20RS are names of FrSky; this is not an official FrSky project. The build and deploy tooling (`.vscode/`, `bin/`, `.github/`) comes from the FrSky template linked above.
+The letters are drawn from the [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) typeface (SIL Open Font License). The widget (`src/`, `i18n/`, `docs/`) is released under the [MIT License](LICENSE), except for the radio photos shown in `docs/` (photos: flofea). FrSky, X18 and X20RS are names of FrSky; this is not an official FrSky project. The build and deploy tooling (`.vscode/`, `bin/`, `.github/`) comes from the FrSky template linked above.

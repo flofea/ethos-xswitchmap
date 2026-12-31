@@ -10,23 +10,38 @@
 
 | Bereich | Bedeutung |
 |---|---|
-| **Oben links** | Name des Modells |
-| **Oben rechts** | Zahl der Bedienelemente ohne Eintrag, beide Seiten zusammen |
-| **Karten links und rechts** | Ein Schalter je Karte: Kennung, Name, aktuelle Stellung |
-| **Bild** | Punkte zeigen, wo die Schalter sitzen. Der gewählte ist größer und mit seiner Karte verbunden |
-| **Feld unter dem Bild** | Alle Stellungen des gewählten Schalters, die aktuelle ist orange |
+| **Links und rechts** | Alle Schalter mit Name und aktueller Stellung |
+| **Bild** | Punkte zeigen, wo die Schalter sitzen. Der gewählte hat einen Ring und ist mit seiner Zeile verbunden |
+| **Farbfläche unten links** | Der gewählte Schalter |
+| **Unten Mitte** | Alle seine Stellungen, die aktuelle ist hervorgehoben |
+| **Zeile darunter** | Deine Notiz. Ohne Notiz: Zahl der Bedienelemente ohne Eintrag, beide Seiten zusammen |
+| **Unten rechts** | Tasten für die andere Seite und zum Bearbeiten |
 
-Gewählt wird ein Schalter, indem du ihn bewegst oder seine Karte antippst.
+Gewählt wird ein Schalter, indem du ihn bewegst oder seine Zeile antippst. Ist noch keiner gewählt, steht unten der Modellname.
+
+### Farben
+
+| Farbe | Bedeutung |
+|---|---|
+| Orange | Motor |
+| Blau | Flugphase |
+| Grün | Mischer |
+| Lila | Timer, logischer Schalter ohne weitere Verwendung |
+| Rosa | Nur von dir beschriftet, automatisch nichts erkannt |
+| Grau | Nichts erkannt und nicht beschriftet |
+
+Als Motor zählt der Gas-Mischer und jeder Mischer mit `motor`, `throttle`, `gas`, `impeller` oder `engine` im Namen. Hat ein Schalter mehrere Aufgaben, gilt die oberste passende Farbe der Tabelle.
+
+Dunkel oder hell richtet sich nach dem Ethos-Design.
 
 ### Symbole
 
 | Symbol | Bedeutung |
 |---|---|
 | Dreieck nach oben, Strich, Dreieck nach unten | Stellung oben, Mitte, unten |
-| Kästchen unter der Kennung | Zahl der Stellungen, das gefüllte ist die aktuelle |
-| Balken unter der Kennung | Wert eines Potis oder Schiebers |
-| Punkt orange | Es gibt einen Eintrag |
-| Punkt grau | Nichts erkannt und nicht beschriftet |
+| Balken | Wert eines Potis oder Schiebers, die Mitte ist 0 % |
+
+Passt ein Text nicht, wird er kleiner, umgebrochen oder mit `...` gekürzt. Angeschnittene Zahlen lässt das Widget ganz weg.
 
 SF, SH, SI und SJ gelten als Schalter mit zwei Stellungen. Hat deiner drei, erkennt das Widget das, sobald er einmal in der Mitte steht.
 
@@ -53,7 +68,7 @@ Bewegst du ein Bedienelement der anderen Seite, wechselt das Widget von selbst d
 | `Ailerons 75 %` | In dieser Stellung gilt für den Mischer „Ailerons“ die Rate 75 % |
 | `Motor Eingang -100 %` | Der Schalter ist Eingang des Mischers „Motor“ und liefert hier -100 % |
 | `Butterfly an` | Der Mischer „Butterfly“ ist in dieser Stellung aktiv |
-| `Thermik aktiv` | Diese Stellung schaltet die Flugphase „Thermik“ |
+| `Thermik` oder `aktiv` | Diese Stellung schaltet eine Flugphase |
 | `Motor frei > Motor` | Die Stellung gehört zum logischen Schalter „Motor frei“, und der steuert „Motor“ |
 | `Motorzeit Start` | Die Stellung startet den Timer „Motorzeit“, ebenso Stopp und Reset |
 | `-` | Für diese Stellung wurde nichts gefunden |
@@ -73,7 +88,7 @@ Steuert ein Schalter nur eine Sache, lässt das Widget deren Namen in der zweite
 
 > **„Nichts erkannt“ heißt nicht „frei“.** Der Schalter kann trotzdem eine Ansage oder eine Variable auslösen. Solche Belegungen trägst du [von Hand](beschriften.md) ein.
 
-Mit einer älteren Version als 26.2.2 steht oben rechts „Mischer erst ab Ethos 26.2.2 lesbar“ und auf leeren Karten „nicht lesbar“.
+Mit einer älteren Version als 26.2.2 steht unten „Mischer erst ab Ethos 26.2.2 lesbar“ und bei leeren Schaltern „nicht lesbar“.
 
 ### Wann wird neu gelesen?
 

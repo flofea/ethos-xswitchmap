@@ -16,6 +16,7 @@
 
 - **Liest das Modell aus:** Mischer, Raten, Flugphasen, logische Schalter und Timer
 - **Live:** Der bewegte Schalter leuchtet auf dem Bild auf, darunter steht die Funktion jeder Stellung
+- **Farben nach Funktion:** Motor, Flugphase, Mischer, Timer und eigene Texte, in Dunkel und Hell
 - **Eigene Texte:** Name, Text je Stellung und Notiz, direkt am Sender eingegeben
 - **Eigenes Foto:** Bild deines Senders einsetzen und die Schalter darauf antippen
 - Zweite Seite für Potis, Schieber und Funktionstasten, Deutsch und Englisch
@@ -57,4 +58,4 @@ Der Code liegt in `src/schalter/`, die Texte in `i18n/`. Ein Tag wie `release/1.
 
 ## Lizenz
 
-Das Widget (`src/`, `i18n/`, `docs/`) steht unter der [MIT-Lizenz](LICENSE), ausgenommen die Senderfotos in `docs/` (Fotos: flofea). FrSky, X18 und X20RS sind Namen von FrSky, dies ist kein offizielles FrSky-Projekt. Die Werkzeuge zum Bauen und Übertragen (`.vscode/`, `bin/`, `.github/`) stammen aus dem oben verlinkten FrSky-Template.
+Die Kennungen sind aus der Schrift [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) gezeichnet (SIL Open Font License). Das Widget (`src/`, `i18n/`, `docs/`) steht unter der [MIT-Lizenz](LICENSE), ausgenommen die Senderfotos in `docs/` (Fotos: flofea). FrSky, X18 und X20RS sind Namen von FrSky, dies ist kein offizielles FrSky-Projekt. Die Werkzeuge zum Bauen und Übertragen (`.vscode/`, `bin/`, `.github/`) stammen aus dem oben verlinkten FrSky-Template.

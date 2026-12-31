@@ -1,3 +1,20 @@
+# 0.4.0-rc1
+
+Preview version with a new design. Tested in the simulator only (X18 and X20RS with Ethos 26.2.2, X20RS with 26.2.1), not yet on a real radio.
+
+- Larger picture of the radio, labels on both sides, the selected switch with all its positions below
+- Colors by function: motor, flight mode, mix, timer, own label
+- Dark and light colors
+- Long texts get smaller or wrap instead of being cut off
+
+Your labels, photos and points are kept. For a sharp picture, resize your own photo to 340 pixels wide (X20RS) or 200 pixels (X18).
+
+"Nothing found" does not mean that a switch is unused. Always check your model before a flight.
+
+**Deutsch:** Vorabversion mit neuem Design, bisher nur im Simulator getestet. Größeres Bild, alle Stellungen des gewählten Schalters unten, Farben nach Funktion, Dunkel und Hell. Deine Texte, Fotos und Punkte bleiben erhalten. „Nichts erkannt“ heißt nicht, dass ein Schalter frei ist: Prüf dein Modell immer vor dem Flug.
+
+***
+
 # 0.3.0-rc1
 
 Preview version. Tested in the simulator only (X18 and X20RS, Ethos 26.2.2), not yet on a real radio. Feedback is welcome under Issues.
@@ -10,18 +27,6 @@ Preview version. Tested in the simulator only (X18 and X20RS, Ethos 26.2.2), not
 "Nothing found" does not mean that a switch is unused: special functions and variables cannot be read. Always check your model before a flight.
 
 **Deutsch:** Vorabversion, bisher nur im Simulator getestet, noch nicht auf einem echten Sender. „Nichts erkannt“ heißt nicht, dass ein Schalter frei ist: Spezialfunktionen und Variablen sind nicht lesbar. Prüf dein Modell immer vor dem Flug.
-
-***
-
-# 0.3.0
-
-Erste Veröffentlichung / first release.
-
-- Liest Mischer, Flugphasen, logische Schalter und Timer aus (Mischer und Flugphasen ab Ethos 26.2.2)
-- Name, Text je Stellung und Notiz direkt im Widget eingeben
-- Eigenes Foto des Senders mit frei setzbaren Punkten
-- Für X18 (480x320) und X20RS (800x480), Deutsch und Englisch
-- Eigene Daten liegen in `LOGS:/schalterplan/` und überstehen Updates
 
 ***
 

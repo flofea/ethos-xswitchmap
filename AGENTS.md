@@ -6,7 +6,7 @@ This is an **FrSky Ethos Lua** project built from the Ethos Lua VS Code template
 
 `src/schalter/main.lua`: widget "Schalterplan". Reads mixes, flight modes, logic switches and timers and shows what each switch does on a picture of the radio. Own names override the automatic text. Targets X18 (480x320) and X20RS (800x480); `model.getMix` / `model.getFlightMode` need Ethos 26.2.2, older versions show logic switches and timers only.
 
-User data (labels, own photos, points) is stored in `LOGS:/schalterplan/`, never in the script folder: deploys delete unknown files there. Do not commit manufacturer photos; `src/schalter/foto/` holds neutral drawings only.
+User data (labels, own photos, points) is stored in `LOGS:/schalterplan/`, never in the script folder: deploys delete unknown files there. Do not commit manufacturer photos; `src/schalter/foto/` holds neutral drawings only. `src/schalter/kennung/` holds the switch names as masks (`<cap height>_<name>.png`), drawn from Saira Condensed.
 
 `README.md` (English) and `README.de.md` (German) have the same content; always change both together. The manual in `docs/*.md` is German, keep it in step with the widget.
 

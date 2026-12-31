@@ -6,20 +6,20 @@ Eigene Texte haben immer Vorrang vor den automatischen.
 
 ## So geht es
 
-1. Schalter bewegen oder seine Karte antippen.
-2. **Bearbeiten** oder das Feld unter dem Bild antippen.
+1. Schalter bewegen oder seine Zeile antippen.
+2. **Bearbeiten** oder die Stellungen unter dem Bild antippen.
 3. Texte eingeben und mit **Fertig** zurück.
 
 ![Schalter beschriften](beschriften-de.png)
 
 | Feld | Bedeutung |
 |---|---|
-| **Name** | Überschrift der Karte, zum Beispiel „Motor“ |
+| **Name** | Bezeichnung des Schalters, zum Beispiel „Motor“ |
 | **Oben, Mitte, Unten** | Was in dieser Stellung passiert. „Mitte“ fehlt bei Schaltern mit zwei Stellungen |
 | **Aus, Ein** | Dasselbe bei den Funktionstasten F1 bis F6 |
-| **Notiz** | Zusatz im Feld unter dem Bild, zum Beispiel „Nur aktiv, wenn SH unten steht“ |
+| **Notiz** | Zusatz in der Zeile unter den Stellungen, zum Beispiel „Nur aktiv, wenn SH unten steht“ |
 
-Potis und Schieber haben nur Name und Notiz. Unter den Bezeichnungen links steht klein, was das Widget selbst erkannt hat. Die aktuelle Stellung ist orange.
+Potis und Schieber haben nur Name und Notiz. Unter den Bezeichnungen links steht klein, was das Widget selbst erkannt hat. Die aktuelle Stellung ist farbig.
 
 **Leeres Feld = automatischer Text.** Willst du einen eigenen Text loswerden, lösche ihn einfach.
 

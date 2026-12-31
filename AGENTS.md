@@ -8,7 +8,7 @@ This is an **FrSky Ethos Lua** project built from the Ethos Lua VS Code template
 
 User data (labels, own photos, points) is stored in `LOGS:/schalterplan/`, never in the script folder: deploys delete unknown files there. Do not commit manufacturer photos; `src/schalter/foto/` holds neutral drawings only.
 
-`README.md` holds English first and German below (`## Deutsch`); change both together. The manual in `docs/*.md` is German, keep it in step with the widget.
+`README.md` (English) and `README.de.md` (German) have the same content; always change both together. The manual in `docs/*.md` is German, keep it in step with the widget.
 
 ## Where things are, and what may be edited
 

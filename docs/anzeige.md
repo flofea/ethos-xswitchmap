@@ -1,6 +1,6 @@
 # Anzeige
 
-[← Zur README](../README.md#deutsch) · [Beschriften](beschriften.md) · [Foto und Punkte](foto.md)
+[← Zur README](../README.de.md) · [Beschriften](beschriften.md) · [Foto und Punkte](foto.md)
 
 *Alle Bilder stammen aus dem Simulator und zeigen ein Testmodell.*
 

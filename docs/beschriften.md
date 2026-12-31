@@ -1,6 +1,6 @@
 # Beschriften
 
-[← Zur README](../README.md#deutsch) · [Anzeige](anzeige.md) · [Foto und Punkte](foto.md)
+[← Zur README](../README.de.md) · [Anzeige](anzeige.md) · [Foto und Punkte](foto.md)
 
 Eigene Texte haben immer Vorrang vor den automatischen.
 

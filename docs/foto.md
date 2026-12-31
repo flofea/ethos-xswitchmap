@@ -1,6 +1,6 @@
 # Foto und Punkte
 
-[← Zur README](../README.md#deutsch) · [Anzeige](anzeige.md) · [Beschriften](beschriften.md)
+[← Zur README](../README.de.md) · [Anzeige](anzeige.md) · [Beschriften](beschriften.md)
 
 Mitgeliefert wird eine neutrale Zeichnung. Mit einem eigenen Foto siehst du deinen Sender.
 

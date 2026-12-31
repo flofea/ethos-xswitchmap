@@ -26,13 +26,13 @@
 | Mischer, Flugphasen | ab Ethos 26.2.2 |
 | Spezialfunktionen, Variablen | nein, dafür hat Ethos keine Lua-Schnittstelle |
 
-**Stand: in Entwicklung, noch kein Release.** Im X18- und X20RS-Simulator mit Ethos 26.2.2 getestet, noch nicht auf einem echten Sender.
+**Stand: Vorabversion.** Im X18- und X20RS-Simulator mit Ethos 26.2.2 getestet, noch nicht auf einem echten Sender.
 
 > **Sicherheit:** „Nichts erkannt“ heißt nicht, dass ein Schalter frei ist. Das Widget ist eine Gedächtnisstütze und ersetzt keine Prüfung des Modells vor dem Flug.
 
 ## Installation
 
-1. Ein fertiges Paket gibt es noch nicht. `python3 bin/package/build_package.py --lang de` baut die Zip-Datei im Ordner `dist/`.
+1. Unter [Releases](https://github.com/flofea/ethos-xswitchmap/releases) die Datei `schalter-<version>-de.zip` herunterladen.
 2. FrSky Suite → Lua library → **Install from local .zip**.
 3. Sender neu starten, eine Seite mit „Vollbild randlos“ anlegen und **Schalterplan** wählen.
 4. Einen Schalter bewegen und mit **Bearbeiten** benennen.

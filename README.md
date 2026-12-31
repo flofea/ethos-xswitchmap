@@ -26,13 +26,13 @@
 | Mixes, flight modes | Ethos 26.2.2 or newer |
 | Special functions, variables | no, Ethos has no Lua interface for them |
 
-**Status: in development, no release yet.** Tested in the X18 and X20RS simulators with Ethos 26.2.2, not yet on a real radio.
+**Status: preview version.** Tested in the X18 and X20RS simulators with Ethos 26.2.2, not yet on a real radio.
 
 > **Safety:** "nothing found" does not mean that a switch is unused. The widget is a memory aid and does not replace checking your model before a flight.
 
 ## Install
 
-1. There is no ready-made package yet. Build the zips with `python3 bin/package/build_package.py --all-langs`, they end up in `dist/`.
+1. Download the zip for your language from [Releases](https://github.com/flofea/ethos-xswitchmap/releases): `schalter-<version>-en.zip` or `-de.zip`.
 2. FrSky Suite → Lua library → **Install from local .zip**.
 3. Restart the radio, add a screen with the layout "Full screen borderless" and choose **Switch plan**.
 4. Move a switch, then tap **Edit** to give it a name.

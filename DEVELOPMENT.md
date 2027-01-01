@@ -107,35 +107,49 @@ Add a language: copy `i18n/en.json` to `i18n/fr.json`, translate it, and add `"f
 
 Release zips are what users install with **FrSky Suite → Lua library → Install from local .zip** (or the web simulator's **Upload a Lua plugin**). Each contains your project folder and a generated `ethos_lua_manifest.json`, one zip per language.
 
+### Version format
+
+Use `YY.MINOR.PATCH`:
+
+- Development snapshots: `YY.MINOR.PATCH-devN`, e.g. `27.1.0-dev1`
+- Release candidates: `YY.MINOR.PATCH-RCN`, e.g. `27.1.0-RC1`
+- Stable releases: `YY.MINOR.PATCH`, e.g. `27.1.0`
+
+Increase `devN` for each snapshot and `RCN` for each release candidate. Increase MINOR for a feature line and PATCH for a bugfix.
+
 ### Build locally
 
+For the first development snapshot:
+
 ```bash
-python bin/package/build_package.py --lang en                       # dist/<project>-<version>-en.zip
-python bin/package/build_package.py --all-langs --artifact-version 1.2.0
+python bin/package/build_package.py --all-langs --artifact-version 27.1.0-dev1
 ```
+
+This produces one ZIP per language, for example `dist/schalter-27.1.0-dev1-de.zip` and `dist/schalter-27.1.0-dev1-en.zip`. The ZIP filename and `build_info.lua` contain the full label; the Ethos manifest keeps the numeric version `27.1.0`.
 
 ### Publish with a git tag
 
-1. Update `version` in `src/<project>/ethos_lua_manifest.json`.
-2. Add a `# 1.2.0` section at the top of `Releases.md`.
-3. Commit, then tag and push:
+1. Set `version` in `src/<project>/ethos_lua_manifest.json` to the numeric version `27.1.0`.
+2. Add a matching `# 27.1.0-dev1` section at the top of `Releases.md`.
+3. Commit the changes.
+4. Create and push the matching tag:
 
 ```bash
-git tag release/1.2.0
-git push origin release/1.2.0
+git tag snapshot/27.1.0-dev1
+git push origin snapshot/27.1.0-dev1
 ```
 
-The **Release** workflow builds a zip per language, validates each manifest, and publishes a GitHub release with the notes from `Releases.md`.
+The **Release** workflow builds and validates a ZIP per language and publishes a GitHub pre-release with the notes from `Releases.md`.
 
 | Tag | GitHub release |
 | --- | --- |
-| `release/1.2.0` | Release |
-| `release/1.2.0-rc1` | Release Candidate (pre-release) |
-| `snapshot/1.2.0-dev3` | Snapshot (pre-release) |
+| `snapshot/27.1.0-dev1` | Development snapshot (pre-release) |
+| `release/27.1.0-RC1` | Release candidate (pre-release) |
+| `release/27.1.0` | Stable release |
 
-The manifest version must be numeric `X.Y.Z`: for `1.2.0-rc1` the manifest gets `1.2.0`, and the full label is kept in `build_info.lua` inside the package. Your script can read it at load time with `loadfile("build_info.lua")`.
+The manifest version must remain numeric `X.Y.Z`; the full development or release label is stored in `build_info.lua` inside the package. Your script can read it at load time with `loadfile("build_info.lua")`.
 
-A tag pushed by mistake can be removed with `git push --delete origin release/1.2.0` and `git tag -d release/1.2.0`. Delete the GitHub release as well.
+Keep published tags and releases as history. Do not rewrite or delete published tags to change versioning. If a tag is wrong, correct the source and publish a new, incremented version instead.
 
 The **CI** workflow runs on every push and pull request: Lua syntax check of every language build (`luac5.4 -p`), manifest validation, and test zips downloadable from the run.
 

@@ -62,7 +62,7 @@
     "oldFirmware": "Mixes need Ethos 26.2.2",
     "reading": "reading model ...",
     "empty": " without entry",
-    "tooSmall": "Switch plan: use full screen"
+    "tooSmall": "XSwitchMap: use full screen"
   },
   "place": {
     "hint": "tap it on the photo"
@@ -81,6 +81,6 @@
     "rescan": "Read model again"
   },
   "project": {
-    "name": "Switch plan"
+    "name": "XSwitchMap"
   }
 }

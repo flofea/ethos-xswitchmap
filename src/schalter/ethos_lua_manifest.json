@@ -2,11 +2,11 @@
   "manifestVersion": 1,
   "name": "Schalterplan",
   "key": "de.ferrano.schalterplan",
-  "version": "0.5.0",
+  "version": "27.1.0",
   "introduction": "Zeigt die Schalterbelegung des Modells auf einem Bild des Senders. Shows the switch assignments of a model on a picture of the radio.",
   "releaseNotes": {
     "format": "markdown",
-    "content": "## 0.5.0\n- Punkte auf dem Foto frei wählbar setzen"
+    "content": "## 27.1.0-dev1\n- Development snapshot of the current project state. Not a stable release."
   },
   "folder": "schalter",
   "files": [

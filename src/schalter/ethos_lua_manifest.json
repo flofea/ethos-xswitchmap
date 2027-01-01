@@ -1,9 +1,9 @@
 {
   "manifestVersion": 1,
-  "name": "Schalterplan",
+  "name": "XSwitchMap",
   "key": "de.ferrano.schalterplan",
   "version": "27.1.0",
-  "introduction": "Zeigt die Schalterbelegung des Modells auf einem Bild des Senders. Shows the switch assignments of a model on a picture of the radio.",
+  "introduction": "Your RC Switch Configuration Map. Deine Schalter- und Funktionsübersicht.",
   "releaseNotes": {
     "format": "markdown",
     "content": "## 27.1.0-dev1\n- Development snapshot of the current project state. Not a stable release."

@@ -42,7 +42,7 @@ python -m pip install tqdm pyserial hidapi pywin32   # pywin32: Windows only
    python .vscode/scripts/new_project.py mywidget --title "My Widget" --key com.yourname.mywidget
    ```
 
-   This renames `src/schalter/` → `src/mywidget/` and updates every place the name is used (see [the table below](#3-what-you-change-per-project)).
+   This renames `src/xswitchmap/` → `src/mywidget/` and updates every place the name is used (see [the table below](#3-what-you-change-per-project)).
 3. Open the folder in VS Code and install the recommended extensions.
 4. Click the Ethos simulator status-bar item (or **Ctrl+Shift+P → Ethos: Set Simulator**) and pick your radio, protocol and Ethos release. The extension downloads that simulator build.
 
@@ -125,7 +125,7 @@ For the first development snapshot:
 python bin/package/build_package.py --all-langs --artifact-version 27.1.0-dev1
 ```
 
-This produces one ZIP per language, for example `dist/schalter-27.1.0-dev1-de.zip` and `dist/schalter-27.1.0-dev1-en.zip`. The ZIP filename and `build_info.lua` contain the full label; the Ethos manifest keeps the numeric version `27.1.0`.
+This produces one ZIP per language, for example `dist/xswitchmap-27.1.0-dev1-de.zip` and `dist/xswitchmap-27.1.0-dev1-en.zip`. The ZIP filename and `build_info.lua` contain the full label; the Ethos manifest keeps the numeric version `27.1.0`.
 
 ### Publish with a git tag
 
@@ -156,7 +156,7 @@ The **CI** workflow runs on every push and pull request: Lua syntax check of eve
 ## 7. Repository layout
 
 ```text
-src/schalter/            your script (deployed to SCRIPTS:/schalter/)
+src/xswitchmap/            your script (deployed to SCRIPTS:/schalter/)
   main.lua                entry point: registers the widget and the tool
   widget.lua, tool.lua    starter widget and system tool
   lib/util.lua            shared helpers

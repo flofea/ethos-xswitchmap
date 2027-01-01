@@ -4,9 +4,9 @@ This is an **FrSky Ethos Lua** project built from the Ethos Lua VS Code template
 
 ## About this project
 
-`src/schalter/main.lua`: widget "Schalterplan". Reads mixes, flight modes, logic switches and timers and shows what each switch does on a picture of the radio. Own names override the automatic text. Targets X18 (480x320) and X20RS (800x480); `model.getMix` / `model.getFlightMode` need Ethos 26.2.2, older versions show logic switches and timers only.
+`src/xswitchmap/main.lua`: widget "XSwitchMap". Reads mixes, flight modes, logic switches and timers and shows what each switch does on a picture of the radio. Own names override the automatic text. Targets X18 (480x320) and X20RS (800x480); `model.getMix` / `model.getFlightMode` need Ethos 26.2.2, older versions show logic switches and timers only.
 
-User data (labels, own photos, points) is stored in `LOGS:/schalterplan/`, never in the script folder: deploys delete unknown files there. Do not commit manufacturer photos; `src/schalter/foto/` holds neutral drawings only. `src/schalter/kennung/` holds the switch names as masks (`<cap height>_<name>.png`), drawn from Saira Condensed.
+User data (labels, own photos, points) is stored in `LOGS:/xswitchmap/`, never in the script folder: deploys delete unknown files there. Do not commit manufacturer photos; `src/xswitchmap/foto/` holds neutral drawings only. `src/xswitchmap/kennung/` holds the switch names as masks (`<cap height>_<name>.png`), drawn from Saira Condensed.
 
 `README.md` (English) and `README.de.md` (German) have the same content; always change both together. The manual in `docs/*.md` is German, keep it in step with the widget.
 
@@ -14,9 +14,9 @@ User data (labels, own photos, points) is stored in `LOGS:/schalterplan/`, never
 
 | Path | Edit? | What |
 | --- | --- | --- |
-| `src/schalter/**` | **Yes** | The Lua that runs on the radio. Deployed to `SCRIPTS:/schalter/` |
+| `src/xswitchmap/**` | **Yes** | The Lua that runs on the radio. Deployed to `SCRIPTS:/xswitchmap/` |
 | `i18n/<lang>.json` | **Yes** | Translations for `@i18n(key)@` tags. Keep every language's keys in step with `en.json` |
-| `src/schalter/ethos_lua_manifest.json` | Yes (version, introduction) | Never change `key` after a release |
+| `src/xswitchmap/ethos_lua_manifest.json` | Yes (version, introduction) | Never change `key` after a release |
 | `Releases.md` | Yes | Add a `# <version>` section before tagging a release |
 | `.vscode/deploy.json`, `.vscode/settings.json`, `.vscode/launch.json` inputs | Only when asked | Project name, simulator, language list |
 | `.vscode/scripts/**`, `bin/package/**`, `.github/**` | **No** (shared tooling) | Change only when the task is about the tooling itself |
@@ -29,7 +29,7 @@ Reference: https://frskyrc.github.io/ethos-lua-doc/ (API: `/api/`, machine-reada
 Its source is [FrSkyRC/ethos-lua-doc](https://github.com/FrSkyRC/ethos-lua-doc): the pages are Markdown under `docs/` (`api/`, `best-practice/`, `guides/`, `cookbook/`, `tools/`), and complete working scripts are under `examples/cookbook/`. Clone or read it when the site is not reachable, or to copy a pattern from a working example.
 
 - **Hot paths** (`wakeup`, `paint`, event handlers): no per-call table, closure or string allocation; call `lcd.invalidate()` only when something visible changed; compare values at display precision.
-- **Paths:** relative paths only resolve while `main.lua` loads. Any file access from a callback uses `SCRIPTS:/schalter/...` (see `BASE` and `DATA` in `main.lua`).
+- **Paths:** relative paths only resolve while `main.lua` loads. Any file access from a callback uses `SCRIPTS:/xswitchmap/...` (see `BASE` and `DATA` in `main.lua`).
 - **Nil-check** `system.getSource`, `model.createSensor`, `lcd.loadBitmap`/`loadMask`, dialog handles, `io.open`.
 - **Guard newer APIs** (`if system.getSources then ... end`) for older firmware.
 - **Release resources** (bitmaps, caches, file handles, dialogs) in a tool's `close()`.
@@ -49,7 +49,7 @@ Its source is [FrSkyRC/ethos-lua-doc](https://github.com/FrSkyRC/ethos-lua-doc):
 | Validate a zip | `python bin/package/validate_ethos_manifest_zip.py dist/<zip>` |
 | Lua syntax check | Build zips, unzip, `luac5.4 -p` every `.lua` (as `.github/workflows/ci.yml` does) |
 
-Simulator deploys go to `simulators/<board>_<protocol>@<release>/scripts/schalter/` (board/protocol/release from `.vscode/settings.json`).
+Simulator deploys go to `simulators/<board>_<protocol>@<release>/scripts/xswitchmap/` (board/protocol/release from `.vscode/settings.json`).
 
 ### Testing in the Ethos simulator
 

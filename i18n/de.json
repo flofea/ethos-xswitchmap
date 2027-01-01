@@ -62,7 +62,7 @@
     "oldFirmware": "Mischer erst ab Ethos 26.2.2 lesbar",
     "reading": "liest Modell ...",
     "empty": " ohne Eintrag",
-    "tooSmall": "Schalterplan: Vollbild wählen"
+    "tooSmall": "XSwitchMap: Vollbild wählen"
   },
   "place": {
     "hint": "auf dem Foto antippen"
@@ -81,6 +81,6 @@
     "rescan": "Modell neu einlesen"
   },
   "project": {
-    "name": "Schalterplan"
+    "name": "XSwitchMap"
   }
 }

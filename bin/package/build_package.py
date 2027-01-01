@@ -76,9 +76,20 @@ def resolve_i18n(stage: Path, lang: str) -> None:
 
 def build(lang: str, artifact_version: str | None, notes_file: str | None, out_dir: Path) -> Path:
     tgt = project_name()
+    # Projects normally keep their Lua sources in src/<tgt_name>/.
+    # XSwitchMap currently uses a flat src/ layout, with its manifest at src/.
+    # Prefer the standard project folder, but support the flat layout when the
+    # manifest is present directly in src/.
     src = REPO / "src" / tgt
     if not src.is_dir():
-        sys.exit(f"source folder not found: {src} (check tgt_name in .vscode/deploy.json)")
+        flat_src = REPO / "src"
+        if (flat_src / MANIFEST).is_file() and (flat_src / "main.lua").is_file():
+            src = flat_src
+        else:
+            sys.exit(
+                f"source folder not found: {src}; also checked flat layout "
+                f"{flat_src} for {MANIFEST} and main.lua"
+            )
     base = json.loads((src / MANIFEST).read_text(encoding="utf-8")) if (src / MANIFEST).exists() else {}
     base_version = base.get("version", "0.1.0")
     label = artifact_version or base_version

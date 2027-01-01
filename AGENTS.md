@@ -79,7 +79,19 @@ Agents can boot the Ethos WASM simulator, see its screen and operate it with tou
 
 ## Releases
 
-Bump `version` in the manifest, add the `Releases.md` section, commit, then `git tag release/X.Y.Z && git push origin release/X.Y.Z` (or `release/X.Y.Z-rc1`, `snapshot/...`). The Release workflow publishes per-language zips. Don't push tags unless asked.
+Use the version format `YY.MINOR.PATCH`:
+
+- Development snapshots: `YY.MINOR.PATCH-devN` (for example `27.1.0-dev1`)
+- Release candidates: `YY.MINOR.PATCH-RCN` (for example `27.1.0-RC1`)
+- Stable releases: `YY.MINOR.PATCH` (for example `27.1.0`)
+
+Increment `devN` for each published snapshot and `RCN` for each release candidate. Increase MINOR for a feature line and PATCH for a bugfix.
+
+Before publishing, set the manifest `version` to the numeric `YY.MINOR.PATCH`, add a matching version section at the top of `Releases.md`, then commit.
+
+Use tags `snapshot/YY.MINOR.PATCH-devN`, `release/YY.MINOR.PATCH-RCN`, and `release/YY.MINOR.PATCH` for snapshots, release candidates, and stable releases respectively. Push tags only when explicitly requested. Snapshots and release candidates are GitHub pre-releases; stable tags create normal releases.
+
+Keep previously published tags and releases as history. Do not rewrite or delete published tags to change versioning.
 
 ## Gotchas
 

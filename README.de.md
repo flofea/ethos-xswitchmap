@@ -33,12 +33,12 @@
 
 ## Installation
 
-1. Unter [Releases](https://github.com/flofea/ethos-xswitchmap/releases) die Datei `schalter-<version>-de.zip` herunterladen.
+1. Unter [Releases](https://github.com/flofea/ethos-xswitchmap/releases) die Datei `xswitchmap-<version>-de.zip` herunterladen.
 2. FrSky Suite → Lua library → **Install from local .zip**.
 3. Sender neu starten, eine Seite mit „Vollbild randlos“ anlegen und **XSwitchMap** wählen.
 4. Einen Schalter bewegen und mit **Bearbeiten** benennen.
 
-Beschriftungen, Fotos und Punkte liegen in `LOGS:/schalterplan/` und bleiben bei Updates erhalten.
+Beschriftungen, Fotos und Punkte liegen in `LOGS:/xswitchmap/` und bleiben bei Updates erhalten.
 
 ## Anleitung
 
@@ -54,7 +54,7 @@ Basiert auf dem [Ethos Lua VS Code template](https://github.com/FrSkyRC/ethos-lu
 2. **Ethos: Set Simulator** → Sender wählen.
 3. Run and Debug → **Deploy & Launch [SIM]**.
 
-Der Code liegt in `src/schalter/`, die Texte in `i18n/`. Ein Tag wie `release/1.0.0` baut und veröffentlicht die Zip-Dateien.
+Der Code liegt in `src/xswitchmap/`, die Texte in `i18n/`. Ein Tag wie `release/1.0.0` baut und veröffentlicht die Zip-Dateien.
 
 ## Lizenz
 

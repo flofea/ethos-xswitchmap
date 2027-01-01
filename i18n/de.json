@@ -55,7 +55,6 @@
     "switches": "Schalter",
     "controls": "Geber",
     "edit": "Bearbeiten",
-    "next": "Weiter",
     "done": "Fertig"
   },
   "view": {
@@ -67,7 +66,7 @@
     "tooSmall": "Schalterplan: Vollbild wählen"
   },
   "place": {
-    "title": "Auf dem Foto antippen: "
+    "hint": "auf dem Foto antippen"
   },
   "edit": {
     "name": "Name",

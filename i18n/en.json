@@ -55,7 +55,6 @@
     "switches": "Switches",
     "controls": "Pots, FS",
     "edit": "Edit",
-    "next": "Next",
     "done": "Done"
   },
   "view": {
@@ -67,7 +66,7 @@
     "tooSmall": "Switch plan: use full screen"
   },
   "place": {
-    "title": "Tap on the photo: "
+    "hint": "tap it on the photo"
   },
   "edit": {
     "name": "Name",

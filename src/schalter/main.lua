@@ -428,12 +428,34 @@ local function layout(w, W, H)
     { id = "page", x = W - bw, y = L.area, w = bw, h = half },
     { id = "edit", text = "@i18n(button.edit)@", x = W - bw, y = L.area + half, w = bw, h = L.band - half, font = not big and FONT_XS or nil },
   }
-  local pb, y, h = big and 150 or 96, H - L.foot, L.foot - L.gap
-  L.place = fitPhoto(w, L.gap, L.top, W - 2 * L.gap, L.bottom - L.top)
-  L.placeButtons = {
-    { id = "skip", text = "@i18n(button.next)@", x = W - L.gap - pb, y = y, w = pb, h = h },
-    { id = "done", text = "@i18n(button.done)@", x = L.gap, y = y, w = pb, h = h },
-  }
+  -- Punkte setzen: großes Foto, daneben alle Bedienelemente als Kacheln
+  local g, cw, bar = big and 4 or 3, big and 74 or 45, big and 52 or 34
+  local ah = H - bar
+  L.chipMarks = true
+  for p = 1, 2 do
+    for side = 1, 2 do
+      local list = w.pages[p][side]
+      local x = (p - 1) * (cw + g) + g
+      if side == 2 then x = W - x - cw end
+      for i, c in ipairs(list) do
+        local y0, y1 = (i - 1) * (ah - g) // #list, i * (ah - g) // #list
+        c.chip = { x = x, y = y0 + g, w = cw, h = y1 - y0 - g }
+        -- Häkchen nur, wenn sie in alle Kacheln passen
+        if c.chip.h < L.cap + (big and 24 or 16) then L.chipMarks = false end
+      end
+    end
+  end
+  local inner, edge = 2 * (cw + g) + g, big and 6 or 4
+  L.place = fitPhoto(w, inner + edge, edge, W - 2 * (inner + edge), ah - 2 * edge)
+  L.bar = { y = ah, h = bar }
+  local dw, aw = big and 108 or 72, bar - (big and 12 or 8)
+  local ax = W - dw - 4 * (aw + g) - g
+  L.done = { text = "@i18n(button.done)@", x = W - dw, y = ah, w = dw, h = bar }
+  L.arrows = {}
+  for i, d in ipairs({ { -1, 0 }, { 0, -1 }, { 0, 1 }, { 1, 0 } }) do
+    L.arrows[i] = { dx = d[1], dy = d[2], x = ax + (i - 1) * (aw + g), y = ah + (bar - aw) // 2, w = aw, h = aw }
+  end
+  L.hintRight = ax - g
   w.L = L
 end
 
@@ -470,7 +492,7 @@ end
 
 -- Kennungen (SA, S1, F1 ...) liegen als Masken im Ordner kennung/ und werden bei Bedarf geladen
 local masks = {}
-local function drawLabel(label, x, y, cap, right)
+local function drawLabel(label, x, y, cap, right, center)
   local set = masks[cap]
   if not set then set = {}; masks[cap] = set end
   local m = set[label]
@@ -480,10 +502,10 @@ local function drawLabel(label, x, y, cap, right)
     set[label] = m
   end
   if m then
-    lcd.drawMask(right and x - m:width() or x, y, m)
+    lcd.drawMask(right and x - m:width() or center and x - m:width() // 2 or x, y, m)
   else                                                  -- Ordner fehlt: Systemschrift
     lcd.font(cap > 20 and FONT_L or FONT_S)
-    lcd.drawText(x, y - 4, label, right and TEXT_RIGHT or TEXT_LEFT)
+    lcd.drawText(x, y - 4, label, right and TEXT_RIGHT or center and TEXT_CENTERED or TEXT_LEFT)
   end
 end
 
@@ -652,12 +674,12 @@ local function drawPhoto(w, r)
   end
 end
 
-local function drawSpot(w, c, r, strong)
+local function drawSpot(w, c, r, strong, fill)
   local s = w.spots[c.id]
   if not s then return end
   local x, y = math.floor(r.x + s[1] * r.w), math.floor(r.y + s[2] * r.h)
   local rad = w.L.big and 6 or 4
-  local color = C.fill[c.color]
+  local color = fill or C.fill[c.color]
   if strong then
     lcd.color(C.ink)
     lcd.drawFilledCircle(x, y, rad * 2 + 4)
@@ -784,16 +806,83 @@ local function paintView(w)
   if sel then lcd.drawFilledRectangle(b.x, b.y + b.h, b.w, 1) end
 end
 
-local function paintPlace(w)
-  local L, c = w.L, w.controls[w.placeIndex]
-  drawPhoto(w, L.place)
-  for i, o in ipairs(w.controls) do if i ~= w.placeIndex then drawSpot(w, o, L.place, false) end end
-  if c then
-    drawSpot(w, c, L.place, true)
-    lcd.color(C.text)
-    lcd.drawText(L.gap + 2, 2, fit(w, "@i18n(place.title)@" .. c.label .. "  (" .. w.placeIndex .. "/" .. #w.controls .. ")", L.big and FONT_L or FONT_S, L.W - 12))
+-- Kachel: Kennung, darunter Häkchen (Punkt gesetzt) oder Kreis (fehlt)
+local function drawChip(w, c, selected)
+  local big, b = w.L.big, c.chip
+  local set = w.spots[c.id] ~= nil
+  lcd.color(selected and C.hi or C.card)
+  lcd.drawFilledRectangle(b.x, b.y, b.w, b.h)
+  if not selected then
+    lcd.color(set and C.fill[c.color] or C.line)
+    lcd.drawFilledRectangle(b.x, b.y, big and 4 or 3, b.h)
   end
-  for _, b in ipairs(L.placeButtons) do drawButton(b, false) end
+  local cap, z = w.L.cap, big and 12 or 8
+  local both = w.L.chipMarks
+  local y = b.y + (b.h - cap - (both and z + 6 or 0)) // 2
+  lcd.color(selected and C.ink or set and C.text or C.dim)
+  drawLabel(c.label, b.x + b.w // 2, y - 1, cap, false, true)
+  if not both then return end
+  local x = b.x + b.w // 2
+  y = y + cap + 6
+  if set then
+    lcd.color(selected and C.ink or C.strong.mix)
+    for i = 0, big and 2 or 1 do
+      lcd.drawLine(x - z // 2, y + z // 2 + i, x - z // 8, y + z - 2 + i)
+      lcd.drawLine(x - z // 8, y + z - 2 + i, x + z // 2, y + i)
+    end
+  else
+    lcd.drawCircle(x, y + z // 2, z // 2 - 1)
+  end
+end
+
+-- Pfeil aus einem Dreieck in Richtung dx, dy
+local function drawArrow(b)
+  lcd.color(C.tile)
+  lcd.drawFilledRectangle(b.x, b.y, b.w, b.h)
+  lcd.color(C.text)
+  local x, y, q = b.x + b.w // 2, b.y + b.h // 2, b.w // 5
+  local dx, dy = b.dx * q, b.dy * q
+  lcd.drawFilledTriangle(x + dx, y + dy, x - dx + dy, y - dy + dx, x - dx - dy, y - dy - dx)
+end
+
+local function paintPlace(w)
+  local L, sel = w.L, w.placeSel
+  for i = 1, #w.controls do drawChip(w, w.controls[i], w.controls[i] == sel) end
+  drawPhoto(w, L.place)
+  for i = 1, #w.controls do
+    if w.controls[i] ~= sel then drawSpot(w, w.controls[i], L.place, false) end
+  end
+  if sel then drawSpot(w, sel, L.place, true, C.hi) end
+  lcd.color(C.card)
+  lcd.drawFilledRectangle(0, L.bar.y, L.W, L.bar.h)
+  if sel then
+    lcd.color(C.strong.motor)
+    drawLabel(sel.label, L.pad, L.bar.y + (L.bar.h - L.cap - 2) // 2, L.cap)
+    lcd.color(C.text)
+    local x = L.pad + L.badge
+    local text = fit(w, "@i18n(place.hint)@", L.big and FONT_M or FONT_XS, L.hintRight - x)
+    local _, h = lcd.getTextSize("A")
+    lcd.drawText(x, L.bar.y + (L.bar.h - h) // 2, text)
+    if w.spots[sel.id] then for i = 1, 4 do drawArrow(L.arrows[i]) end end
+  end
+  drawButton(L.done, true)
+end
+
+-- Gespeichert wird kurz nach der letzten Änderung, damit die Pfeile nicht jedes Mal schreiben
+local function saveSpots(w)
+  w.spotsChanged = nil
+  saveTable(w.spotFile, w.spots)
+end
+
+local function setSpot(w, c, x, y)
+  w.spots[c.id] = { math.max(0, math.min(1, x)), math.max(0, math.min(1, y)) }
+  w.spotsChanged = os.clock()
+end
+
+local function startPlace(w)
+  w.mode = "place"
+  w.placeSel = w.sel or w.controls[1]
+  lcd.invalidate()
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -921,6 +1010,8 @@ local function poll(w)
   end
   if moved and w.mode == "view" then
     w.sel, w.page = moved, moved.page
+  elseif moved and w.mode == "place" and moved ~= w.placeSel then
+    w.placeSel, changed = moved, true
   end
   if changed then lcd.invalidate() end
 end
@@ -933,6 +1024,7 @@ local function wakeup(w)
   if now - w.last > 2 and not w.scan then startScan(w) end   -- zurück aus einem Menü: neu einlesen
   w.last = now
   if w.scan then stepScan(w) end
+  if w.spotsChanged and now - w.spotsChanged > 1 then saveSpots(w) end
   poll(w)
 end
 
@@ -961,18 +1053,26 @@ end
 local function tap(w, x, y)
   local L = w.L
   if w.mode == "place" then
-    for _, b in ipairs(L.placeButtons) do
-      if inside(b, x, y) then
-        w.placeIndex = w.placeIndex + 1
-        if b.id == "done" or w.placeIndex > #w.controls then w.mode = "view" end
+    if inside(L.done, x, y) then
+      if w.spotsChanged then saveSpots(w) end
+      w.mode = "view"
+      return true
+    end
+    for _, c in ipairs(w.controls) do
+      if inside(c.chip, x, y) then w.placeSel = c; return true end
+    end
+    local c, r = w.placeSel, L.place
+    if not c then return false end
+    if inside(r, x, y) then
+      setSpot(w, c, (x - r.x) / r.w, (y - r.y) / r.h)
+      return true
+    end
+    local spot = w.spots[c.id]
+    for _, b in ipairs(L.arrows) do
+      if spot and inside(b, x, y) then
+        setSpot(w, c, spot[1] + b.dx / r.w, spot[2] + b.dy / r.h)
         return true
       end
-    end
-    local c = w.controls[w.placeIndex]
-    if c and inside(L.place, x, y) then
-      w.spots[c.id] = { (x - L.place.x) / L.place.w, (y - L.place.y) / L.place.h }
-      saveTable(w.spotFile, w.spots)
-      return true
     end
     return false
   end
@@ -1009,7 +1109,7 @@ end
 local function menu(w)
   if not w then return {} end
   return {
-    { "@i18n(menu.place)@", function() w.mode, w.placeIndex = "place", 1; lcd.invalidate() end },
+    { "@i18n(menu.place)@", function() startPlace(w) end },
     { "@i18n(menu.rescan)@", function() startScan(w) end },
   }
 end

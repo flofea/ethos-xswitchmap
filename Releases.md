@@ -1,3 +1,18 @@
+# 0.5.0-rc1
+
+Preview version. Tested in the simulator only (X18 and X20RS with Ethos 26.2.2), not yet on a real radio.
+
+- Placing points on the photo: all switches are shown left and right of the picture, pick any of them by tapping it or by moving the switch
+- Switches without a point are dimmed
+- Arrows move a point in small steps
+- Larger photo while placing points
+
+Your labels, photos and points are kept.
+
+**Deutsch:** Vorabversion, bisher nur im Simulator getestet. Beim Punktesetzen stehen jetzt alle Schalter links und rechts neben dem Foto: antippen oder bewegen wählt aus, Pfeile schieben den Punkt fein. Deine Texte, Fotos und Punkte bleiben erhalten.
+
+***
+
 # 0.4.0-rc1
 
 Preview version with a new design. Tested in the simulator only (X18 and X20RS with Ethos 26.2.2, X20RS with 26.2.1), not yet on a real radio.

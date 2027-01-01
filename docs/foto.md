@@ -32,13 +32,15 @@ Liegen JPG und PNG gleichzeitig dort, nimmt das Widget das JPG.
 ![Punkte auf dem Foto setzen](punkte-de.png)
 
 1. Zweimal ENTER drücken und **Punkte auf dem Foto setzen** wählen.
-2. Oben steht, welcher Schalter dran ist. Tippe ihn auf dem Foto an.
-3. **Weiter** geht zum nächsten Schalter. Sitzt der Punkt schon richtig, nur **Weiter** antippen.
-4. **Fertig** beendet jederzeit, gesetzte Punkte sind schon gespeichert.
+2. Den Schalter wählen: seine Kachel links oder rechts antippen oder ihn einfach bewegen.
+3. Seine Stelle auf dem Foto antippen. Sitzt der Punkt nicht genau, noch einmal tippen oder mit den Pfeilen schieben.
+4. Den nächsten Schalter wählen, in beliebiger Reihenfolge. **Fertig** beendet.
 
-Danebengetippt? Einfach noch einmal tippen, bevor du auf **Weiter** gehst.
+Ein Häkchen heißt: Punkt ist gesetzt. Ein Kreis und gedimmte Schrift heißen: Punkt fehlt noch. Ist das Widget-Fenster niedrig, etwa mit Systemleisten, fehlen Häkchen und Kreise, und nur die gedimmte Schrift zeigt fehlende Punkte.
 
-Schalter, die auf dem Foto nicht zu sehen sind, überspringst du. Ohne Punkt fehlt nur die Linie zum Bild, die Anzeige funktioniert normal.
+Gespeichert wird von selbst, kurz nach jeder Änderung.
+
+Schalter, die auf dem Foto nicht zu sehen sind, lässt du aus. Ohne Punkt fehlt nur die Linie zum Bild, die Anzeige funktioniert normal.
 
 > Bewege danach jeden Schalter einmal und prüf, ob der richtige aufleuchtet. Bei den hinteren Schaltern SE bis SH verwechselt man innen und außen leicht.
 

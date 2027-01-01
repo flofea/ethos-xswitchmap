@@ -1,10 +1,10 @@
 name: Release
 
-# Push a tag to publish installable zips (one per language) as a GitHub release:
-#   release/1.2.0        -> Release
-#   release/1.2.0-rc1    -> Release Candidate (pre-release)
-#   snapshot/1.2.0-dev3  -> Snapshot (pre-release)
-# Release notes come from the "# <version>" section of Releases.md.
+# Publish ZIPs from versioned tags:
+#   snapshot/27.1.0-dev1 -> Development snapshot (pre-release)
+#   release/27.1.0-RC1   -> Release candidate (pre-release)
+#   release/27.1.0       -> Stable release
+# Release notes come from the matching '# <version>' section in Releases.md.
 
 on:
   push:
@@ -46,16 +46,30 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Version from tag
+      - name: Validate tag and extract version
         shell: bash
         run: |
           TAG="${GITHUB_REF_NAME}"
-          VER="${TAG#release/}"; VER="${VER#snapshot/}"
+          if [[ "$TAG" =~ ^snapshot/([0-9]{2}\.[0-9]+\.[0-9]+-dev[1-9][0-9]*)$ ]]; then
+            VER="${BASH_REMATCH[1]}"
+          elif [[ "$TAG" =~ ^release/([0-9]{2}\.[0-9]+\.[0-9]+-RC[1-9][0-9]*)$ ]]; then
+            VER="${BASH_REMATCH[1]}"
+          elif [[ "$TAG" =~ ^release/([0-9]{2}\.[0-9]+\.[0-9]+)$ ]]; then
+            VER="${BASH_REMATCH[1]}"
+          else
+            echo "Invalid tag: $TAG"
+            echo "Expected snapshot/YY.MINOR.PATCH-devN or release/YY.MINOR.PATCH-RCN or release/YY.MINOR.PATCH"
+            exit 1
+          fi
           echo "GIT_VER=$VER" >> "$GITHUB_ENV"
 
       - name: Release notes from Releases.md
         run: |
           python .github/scripts/extract-release-notes.py "${{ env.GIT_VER }}" Releases.md > Notes.md
+          if ! grep -q '[^[:space:]]' Notes.md; then
+            echo "No release notes found for ${{ env.GIT_VER }} in Releases.md"
+            exit 1
+          fi
           sed -n '1,60p' Notes.md
 
       - name: Build package
@@ -84,11 +98,23 @@ jobs:
         shell: bash
         run: |
           TAG="${GITHUB_REF_NAME}"
-          VER="${TAG#release/}"; VER="${VER#snapshot/}"
-          FLAGS=""
-          if [[ "$TAG" == snapshot/* ]]; then TYPE="Snapshot"; FLAGS="--prerelease"
-          elif [[ "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+-.+$ ]]; then TYPE="Release Candidate"; FLAGS="--prerelease"
-          else TYPE="Release"; fi
+          if [[ "$TAG" == snapshot/* ]]; then
+            VER="${TAG#snapshot/}"
+            TYPE="Development snapshot"
+            FLAGS="--prerelease"
+          elif [[ "$TAG" == release/* ]]; then
+            VER="${TAG#release/}"
+            if [[ "$VER" =~ -RC[1-9][0-9]*$ ]]; then
+              TYPE="Release candidate"
+              FLAGS="--prerelease"
+            else
+              TYPE="Release"
+              FLAGS=""
+            fi
+          else
+            echo "Unsupported tag: $TAG"
+            exit 1
+          fi
           echo "GIT_VER=$VER" >> "$GITHUB_ENV"
           echo "GH_TYPE=$TYPE" >> "$GITHUB_ENV"
           echo "GH_FLAGS=$FLAGS" >> "$GITHUB_ENV"

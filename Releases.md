@@ -1,3 +1,12 @@
+# 27.1.0-dev6
+
+Development snapshot of **XSwitchMap**.
+
+- Fixed automated package building for the repository's flat `src/` layout.
+- No functional changes to switch mapping behavior introduced in this snapshot.
+
+***
+
 # 27.1.0-dev5
 
 Development snapshot of **XSwitchMap**.

@@ -1,14 +1,14 @@
-# ethos-xswitchmap
+# XSwitchMap
 
-**English** | [Deutsch](README.de.md)
+**Your RC Switch Configuration Map**
 
-**Switch plan** shows which switch does what, on a picture of your radio. For **FrSky Ethos** radios: X18 (480x320) and X20RS (800x480).
+**XSwitchMap** shows which switch does what, on a picture of your radio. For **FrSky Ethos** radios: X18 (480x320) and X20RS (800x480).
 
-<p align="center"><img src="docs/x20rs-en.gif" width="640" alt="Animation: switches are moved on an X20RS, the widget shows their function"></p>
+<p align="center"><img src="docs/x20rs-en.gif" width="640" alt="XSwitchMap: switches are moved on an X20RS, the widget shows their function"></p>
 
 ![Overview of all switches](docs/overview-en.png)
 
-![Switch plan on the X18](docs/x18-en.png)
+![XSwitchMap on the X18](docs/x18-en.png)
 
 *Simulator screenshots with a test model, the animated radio is a photo montage. Radio photos: © FrSky. The X18 shows only what the widget read from the model.*
 
@@ -35,7 +35,7 @@
 
 1. Download the zip for your language from [Releases](https://github.com/flofea/ethos-xswitchmap/releases): `schalter-<version>-en.zip` or `-de.zip`.
 2. FrSky Suite → Lua library → **Install from local .zip**.
-3. Restart the radio, add a screen with the layout "Full screen borderless" and choose **Switch plan**.
+3. Restart the radio, add a screen with the layout "Full screen borderless" and choose **XSwitchMap**.
 4. Move a switch, then tap **Edit** to give it a name.
 
 Labels, photos and points are saved in `LOGS:/schalterplan/` and are kept when you update the widget.

@@ -128,10 +128,20 @@ jobs:
       - name: Release notes
         run: python .github/scripts/extract-release-notes.py "${{ env.GIT_VER }}" Releases.md > Notes.md
 
-      - name: Create release
+      - name: Create or update release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/*.zip \
-            --title "${{ env.PROJECT }} ${{ env.GIT_VER }} (${{ env.GH_TYPE }})" \
-            --notes-file Notes.md ${{ env.GH_FLAGS }}
+          TAG="${GITHUB_REF_NAME}"
+          TITLE="${{ env.PROJECT }} ${{ env.GIT_VER }} (${{ env.GH_TYPE }})"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; uploading/replacing ZIP assets."
+            gh release upload "$TAG" dist/*.zip --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes-file Notes.md ${{ env.GH_FLAGS }}
+          else
+            gh release create "$TAG" dist/*.zip \
+              --title "$TITLE" \
+              --notes-file Notes.md ${{ env.GH_FLAGS }}
+          fi

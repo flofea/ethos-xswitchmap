@@ -1,11 +1,11 @@
--- Schalterplan: zeigt, was auf welchem Schalter liegt (FrSky Ethos, X18 / X20RS)
+-- XSwitchMap: zeigt, was auf welchem Schalter liegt (FrSky Ethos, X18 / X20RS)
 -- Liest Mischer, Flugphasen, logische Schalter und Timer automatisch aus.
 -- Eigene Namen und Beschreibungen haben immer Vorrang.
--- Skript: SCRIPTS:/schalter/   Eigene Daten: LOGS:/schalterplan/
+-- Skript: SCRIPTS:/xswitchmap/   Eigene Daten: LOGS:/xswitchmap/
 
-local BASE = "SCRIPTS:/schalter/"
+local BASE = "SCRIPTS:/xswitchmap/"
 -- Eigene Daten liegen getrennt, weil Updates und Deploys den Skriptordner leeren
-local DATA = "LOGS:/schalterplan/"
+local DATA = "LOGS:/xswitchmap/"
 local SYS = system.getVersion()
 local BOARD = string.lower(SYS.board or "")
 local CAN_READ_MIXES = model.getMix ~= nil          -- ab Ethos 26.2.2
@@ -38,7 +38,7 @@ local function modelFile()
 end
 
 local function makeFolders()                         -- os.mkdir legt nur eine Ebene an
-  for _, dir in ipairs({ "LOGS:", "LOGS:/schalterplan", "LOGS:/schalterplan/modelle", "LOGS:/schalterplan/foto" }) do
+  for _, dir in ipairs({ "LOGS:", "LOGS:/xswitchmap", "LOGS:/xswitchmap/modelle", "LOGS:/xswitchmap/foto" }) do
     if not os.stat(dir) then os.mkdir(dir) end
   end
 end
@@ -72,7 +72,7 @@ local function saveTable(path, t)
   makeFolders()
   local f = io.open(path, "w")
   if not f then
-    print("[schalter] kann nicht schreiben: " .. path)
+    print("[xswitchmap] kann nicht schreiben: " .. path)
     return false
   end
   f:write("return ")
@@ -350,7 +350,7 @@ local function stepScan(w)
   local scan = w.scan
   if not scan then return end
   local ok, nextStep = pcall(scanSteps[scan.step], scan)
-  if not ok then print("[schalter] " .. scan.step .. " " .. scan.i .. ": " .. tostring(nextStep)) end
+  if not ok then print("[xswitchmap] " .. scan.step .. " " .. scan.i .. ": " .. tostring(nextStep)) end
   if ok and nextStep then
     scan.step, scan.i = nextStep, 0
     if nextStep == STEPS_IDLE then

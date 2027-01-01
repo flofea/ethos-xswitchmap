@@ -1,3 +1,12 @@
+# 27.1.0-dev2
+
+Development snapshot of **XSwitchMap**.
+
+- Removed the repository's MIT license file; no explicit open-source license is currently provided.
+- No functional changes to switch mapping behavior introduced in this snapshot.
+
+***
+
 # 27.1.0-dev1
 
 Development snapshot of the current project state. Intended for evaluation and testing; this is not a stable release.

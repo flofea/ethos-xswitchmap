@@ -1,3 +1,12 @@
+# 27.1.0-dev7
+
+Development snapshot of **XSwitchMap**.
+
+- Fixed release publishing so existing GitHub releases are updated with the generated language ZIPs instead of failing on duplicate release creation.
+- No functional changes to switch mapping behavior introduced in this snapshot.
+
+***
+
 # 27.1.0-dev6
 
 Development snapshot of **XSwitchMap**.

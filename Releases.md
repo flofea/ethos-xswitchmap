@@ -1,3 +1,12 @@
+# 27.1.0-dev5
+
+Development snapshot of **XSwitchMap**.
+
+- Release snapshot includes the matching release notes required by the automated ZIP packaging workflow.
+- No functional changes to switch mapping behavior introduced in this snapshot.
+
+***
+
 # 27.1.0-dev4
 
 Development snapshot of **XSwitchMap**.

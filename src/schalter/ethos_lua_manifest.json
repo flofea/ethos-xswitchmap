@@ -1,14 +1,14 @@
 {
   "manifestVersion": 1,
   "name": "XSwitchMap",
-  "key": "de.ferrano.schalterplan",
+  "key": "de.ferrano.xswitchmap",
   "version": "27.1.0",
   "introduction": "Your RC Switch Configuration Map. Deine Schalter- und Funktionsübersicht.",
   "releaseNotes": {
     "format": "markdown",
     "content": "## 27.1.0-dev1\n- Development snapshot of the current project state. Not a stable release."
   },
-  "folder": "schalter",
+  "folder": "xswitchmap",
   "files": [
     "main.lua",
     "foto/*",

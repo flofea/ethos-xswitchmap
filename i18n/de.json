@@ -28,8 +28,7 @@
     "down": "Eingang +100 %"
   },
   "state": {
-    "nothing": "nichts erkannt",
-    "unreadable": "nicht lesbar"
+    "nothing": "nichts erkannt"
   },
   "use": {
     "controls": "steuert",

@@ -88,7 +88,7 @@ Steuert ein Schalter nur eine Sache, lässt das Widget deren Namen in der zweite
 
 > **„Nichts erkannt“ heißt nicht „frei“.** Der Schalter kann trotzdem eine Ansage oder eine Variable auslösen. Solche Belegungen trägst du [von Hand](beschriften.md) ein.
 
-Mit einer älteren Version als 26.2.2 steht unten „Mischer erst ab Ethos 26.2.2 lesbar“ und bei leeren Schaltern „nicht lesbar“.
+Mit einer älteren Version als 26.2.2 steht unten „Mischer erst ab Ethos 26.2.2 lesbar“. Schalter ohne Eintrag bleiben dann leer. Auch das heißt nicht „frei“.
 
 ### Wann wird neu gelesen?
 

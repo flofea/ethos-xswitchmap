@@ -28,8 +28,7 @@
     "down": "Input +100 %"
   },
   "state": {
-    "nothing": "nothing found",
-    "unreadable": "not readable"
+    "nothing": "nothing found"
   },
   "use": {
     "controls": "controls",

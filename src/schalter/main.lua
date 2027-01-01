@@ -24,7 +24,8 @@ local ACTIONS = { weight = "@i18n(action.weight)@", offset = "@i18n(action.offse
 
 local WHOLE = { [UP] = "@i18n(input.up)@", [MID] = "@i18n(input.mid)@", [DOWN] = "@i18n(input.down)@" }
 -- bewusst nicht "frei": Spezialfunktionen und Variablen kann ein Widget nicht lesen
-local NOTHING = CAN_READ_MIXES and "@i18n(state.nothing)@" or "@i18n(state.unreadable)@"
+-- vor 26.2.2 bleibt das Feld leer, der Grund steht dann einmal unten
+local NOTHING = CAN_READ_MIXES and "@i18n(state.nothing)@" or ""
 local STEPS_IDLE = "fertig"
 
 ---------------------------------------------------------------------------------------------------
@@ -634,7 +635,7 @@ local function drawCard(w, c, selected, first)
     lcd.drawText(x, b.y + (b.h - h1) // 2, fit(w, NOTHING, f1, tw), flags)
     return
   end
-  local both = h1 + h2 <= b.h + 6                       -- sonst nur die Stellung
+  local both = c.title ~= "" and h1 + h2 <= b.h + 6     -- sonst nur die Stellung
   local y = b.y + (b.h - (both and h1 + h2 or h2)) // 2
   if both then
     lcd.color(C.dim)
@@ -742,7 +743,8 @@ local function drawBand(w, c)
   local f = big and FONT_S or FONT_XS
   local title = fit(w, c.title, f, hero.w - 2 * L.pad + 4)
   local _, th = lcd.getTextSize("A")
-  local top = hero.y + (hero.h - L.capHero - 2 - th - (big and 6 or 3)) // 2
+  local below = title ~= "" and th + (big and 6 or 3) or 0
+  local top = hero.y + (hero.h - L.capHero - 2 - below) // 2
   drawLabel(c.label, L.pad, top, L.capHero)
   lcd.font(f)
   lcd.drawText(L.pad, top + L.capHero + (big and 8 or 5), title)

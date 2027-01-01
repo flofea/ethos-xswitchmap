@@ -1,14 +1,14 @@
-# ethos-xswitchmap
+# XSwitchMap
 
-[English](README.md) | **Deutsch**
+**Deine Schalter- und Funktionsübersicht**
 
-**Schalterplan** zeigt auf einem Bild deines Senders, welcher Schalter was macht. Für die X18 (480x320) und die X20RS (800x480).
+**XSwitchMap** zeigt auf einem Bild deines Senders, welcher Schalter was macht. Für **FrSky Ethos**: X18 (480x320) und X20RS (800x480).
 
-<p align="center"><img src="docs/x20rs-de.gif" width="640" alt="Animation: Schalter an einer X20RS werden bewegt, das Widget zeigt ihre Funktion"></p>
+<p align="center"><img src="docs/x20rs-de.gif" width="640" alt="XSwitchMap: Schalter an einer X20RS werden bewegt, das Widget zeigt ihre Funktion"></p>
 
 ![Übersicht aller Schalter](docs/uebersicht-de.png)
 
-![Schalterplan auf der X18](docs/x18-de.png)
+![XSwitchMap auf der X18](docs/x18-de.png)
 
 *Simulator-Screenshots mit einem Testmodell, der animierte Sender ist eine Fotomontage. Senderfotos: © FrSky. Die X18 zeigt nur, was das Widget selbst ausgelesen hat.*
 
@@ -35,7 +35,7 @@
 
 1. Unter [Releases](https://github.com/flofea/ethos-xswitchmap/releases) die Datei `schalter-<version>-de.zip` herunterladen.
 2. FrSky Suite → Lua library → **Install from local .zip**.
-3. Sender neu starten, eine Seite mit „Vollbild randlos“ anlegen und **Schalterplan** wählen.
+3. Sender neu starten, eine Seite mit „Vollbild randlos“ anlegen und **XSwitchMap** wählen.
 4. Einen Schalter bewegen und mit **Bearbeiten** benennen.
 
 Beschriftungen, Fotos und Punkte liegen in `LOGS:/schalterplan/` und bleiben bei Updates erhalten.

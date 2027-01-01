@@ -33,12 +33,12 @@
 
 ## Install
 
-1. Download the zip for your language from [Releases](https://github.com/flofea/ethos-xswitchmap/releases): `schalter-<version>-en.zip` or `-de.zip`.
+1. Download the zip for your language from [Releases](https://github.com/flofea/ethos-xswitchmap/releases): `xswitchmap-<version>-en.zip` or `-de.zip`.
 2. FrSky Suite → Lua library → **Install from local .zip**.
 3. Restart the radio, add a screen with the layout "Full screen borderless" and choose **XSwitchMap**.
 4. Move a switch, then tap **Edit** to give it a name.
 
-Labels, photos and points are saved in `LOGS:/schalterplan/` and are kept when you update the widget.
+Labels, photos and points are saved in `LOGS:/xswitchmap/` and are kept when you update the widget.
 
 ## Documentation
 
@@ -52,7 +52,7 @@ Based on the [Ethos Lua VS Code template](https://github.com/FrSkyRC/ethos-lua-v
 2. **Ethos: Set Simulator** → choose your radio.
 3. Run and Debug → **Deploy & Launch [SIM]**.
 
-The code is in `src/schalter/`, the texts are in `i18n/`. A tag such as `release/1.0.0` builds and publishes the zips.
+The code is in `src/xswitchmap/`, the texts are in `i18n/`. A tag such as `release/1.0.0` builds and publishes the zips.
 
 ## License
 

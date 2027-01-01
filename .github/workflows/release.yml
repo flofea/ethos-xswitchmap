@@ -26,7 +26,7 @@ jobs:
       - id: langs
         shell: bash
         run: |
-          LIST=$(ls i18n/*.json 2>/dev/null | xargs -n1 basename | sed 's/\.json$//' | jq -R . | jq -sc .)
+          LIST=$(ls i18n/*.json 2>/dev/null | xargs -n1 basename | sed 's/\\.json$//' | jq -R . | jq -sc .)
           [ "$LIST" = "[]" ] || [ -z "$LIST" ] && LIST='["en"]'
           echo "list=$LIST" >> "$GITHUB_OUTPUT"
           echo "languages: $LIST"
@@ -50,11 +50,11 @@ jobs:
         shell: bash
         run: |
           TAG="${GITHUB_REF_NAME}"
-          if [[ "$TAG" =~ ^snapshot/([0-9]{2}\.[0-9]+\.[0-9]+-dev[1-9][0-9]*)$ ]]; then
+          if [[ "$TAG" =~ ^snapshot/([0-9]{2}\\.[0-9]+\\.[0-9]+-dev[1-9][0-9]*)$ ]]; then
             VER="${BASH_REMATCH[1]}"
-          elif [[ "$TAG" =~ ^release/([0-9]{2}\.[0-9]+\.[0-9]+-RC[1-9][0-9]*)$ ]]; then
+          elif [[ "$TAG" =~ ^release/([0-9]{2}\\.[0-9]+\\.[0-9]+-RC[1-9][0-9]*)$ ]]; then
             VER="${BASH_REMATCH[1]}"
-          elif [[ "$TAG" =~ ^release/([0-9]{2}\.[0-9]+\.[0-9]+)$ ]]; then
+          elif [[ "$TAG" =~ ^release/([0-9]{2}\\.[0-9]+\\.[0-9]+)$ ]]; then
             VER="${BASH_REMATCH[1]}"
           else
             echo "Invalid tag: $TAG"
@@ -74,7 +74,7 @@ jobs:
 
       - name: Build package
         run: |
-          python bin/package/build_package.py --lang '${{ matrix.lang }}' \
+          python bin/package/build_package.py --lang '${{ matrix.lang }}' \\
             --artifact-version '${{ env.GIT_VER }}' --release-notes-file Notes.md --output-dir dist
 
       - name: Validate ethos_lua_manifest.json
@@ -141,7 +141,40 @@ jobs:
             gh release upload "$TAG" dist/*.zip --clobber
             gh release edit "$TAG" --title "$TITLE" --notes-file Notes.md ${{ env.GH_FLAGS }}
           else
-            gh release create "$TAG" dist/*.zip \
-              --title "$TITLE" \
+            gh release create "$TAG" dist/*.zip \\
+              --title "$TITLE" \\
               --notes-file Notes.md ${{ env.GH_FLAGS }}
+          fi
+
+      - name: Verify published ZIP assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ASSETS=$(gh release view "$TAG" --json assets --jq '.assets[] | select(.size > 0) | .name')
+          shopt -s nullglob
+          LANG_FILES=(i18n/*.json)
+          if [ ${#LANG_FILES[@]} -eq 0 ]; then
+            LANGS=(en)
+          else
+            LANGS=()
+            for file in "${LANG_FILES[@]}"; do
+              LANGS+=("$(basename "$file" .json)")
+            done
+          fi
+
+          FAILED=0
+          for lang in "${LANGS[@]}"; do
+            expected="${PROJECT}-${GIT_VER}-${lang}.zip"
+            if grep -Fxq "$expected" <<< "$ASSETS"; then
+              echo "Verified release asset: $expected"
+            else
+              echo "::error::Missing or empty release asset: $expected"
+              FAILED=1
+            fi
+          done
+          if [ "$FAILED" -ne 0 ]; then
+            echo "Release asset verification failed for $TAG."
+            exit 1
           fi

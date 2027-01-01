@@ -1,3 +1,11 @@
+# 27.1.0-dev1
+
+Development snapshot of the current project state. Intended for evaluation and testing; this is not a stable release.
+
+**Deutsch:** Entwicklungssnapshot des aktuellen Projektstands. Zum Ausprobieren und Testen gedacht; dies ist keine stabile Version.
+
+***
+
 # 0.5.0-rc1
 
 Preview version. Tested in the simulator only (X18 and X20RS with Ethos 26.2.2, X20RS with 26.2.1), not yet on a real radio.

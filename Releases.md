@@ -1,3 +1,12 @@
+# 27.1.0-dev3
+
+Development snapshot of **XSwitchMap**.
+
+- Corrected the release metadata so the automated workflow can extract the notes for this snapshot.
+- No functional changes to switch mapping behavior introduced in this snapshot.
+
+***
+
 # 27.1.0-dev2
 
 Development snapshot of **XSwitchMap**.

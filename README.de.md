@@ -1,3 +1,5 @@
+<img src="docs/icon.svg" width="96" alt="Icon XSwitchMap">
+
 # XSwitchMap
 
 **Deine Schalter- und Funktionsübersicht**

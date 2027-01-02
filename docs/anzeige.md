@@ -102,4 +102,4 @@ Das Menü öffnest du mit zweimal ENTER.
 
 ## Größe
 
-Am besten passt „Vollbild randlos“. „Vollbild“ geht auch, auf der X18 wird es dann eng. In kleineren Feldern erscheint „Schalterplan: Vollbild wählen“.
+Am besten passt „Vollbild randlos“. „Vollbild“ geht auch, auf der X18 wird es dann eng. In kleineren Feldern erscheint „XSwitchMap: Vollbild wählen“.

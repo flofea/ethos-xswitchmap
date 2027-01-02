@@ -27,7 +27,7 @@ Potis und Schieber haben nur Name und Notiz. Unter den Bezeichnungen links steht
 
 ## Wo liegen die Texte?
 
-Pro Modell gibt es eine Datei: `LOGS:/schalterplan/modelle/<Modellname>.lua`
+Pro Modell gibt es eine Datei: `LOGS:/xswitchmap/modelle/<Modellname>.lua`
 
 - Gespeichert wird sofort nach jeder Eingabe.
 - Zeichen außer Buchstaben ohne Umlaut, Ziffern, `-` und `_` werden im Dateinamen durch `_` ersetzt.

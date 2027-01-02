@@ -156,7 +156,7 @@ The **CI** workflow runs on every push and pull request: Lua syntax check of eve
 ## 7. Repository layout
 
 ```text
-src/xswitchmap/            your script (deployed to SCRIPTS:/schalter/)
+src/xswitchmap/            your script (deployed to SCRIPTS:/xswitchmap/)
   main.lua                entry point: registers the widget and the tool
   widget.lua, tool.lua    starter widget and system tool
   lib/util.lua            shared helpers

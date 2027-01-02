@@ -1,3 +1,22 @@
+# 27.1.0-RC1
+
+First release candidate of **XSwitchMap**. Tested in the simulator only, not yet on a real radio.
+
+- Shows on a picture of the radio what each switch does, for X18 (480x320) and X20RS (800x480), English and German
+- Reads mixes, flight modes, logic switches and timers (mixes and flight modes need Ethos 26.2.2)
+- Your own name, text for each position and note, entered on the radio
+- Your own photo, with points you place by tapping and fine-tune with arrows
+
+No functional changes since 27.1.0-dev7. The release workflow and the manual were corrected.
+
+**Updating from 0.5.0-rc1 or older (name "Switch plan"):** the folders have new names. Delete `SCRIPTS:/schalter/`, otherwise both versions register the same widget. To keep your labels, photos and points, rename `LOGS:/schalterplan/` to `LOGS:/xswitchmap/`.
+
+"Nothing found" does not mean that a switch is unused: special functions and variables cannot be read. Always check your model before a flight.
+
+**Deutsch:** Erster Release Candidate, bisher nur im Simulator getestet, noch nicht auf einem echten Sender. Keine Funktionsänderungen seit 27.1.0-dev7. Beim Umstieg von 0.5.0-rc1 oder älter („Schalterplan“): `SCRIPTS:/schalter/` löschen und `LOGS:/schalterplan/` in `LOGS:/xswitchmap/` umbenennen, dann bleiben Texte, Fotos und Punkte erhalten. „Nichts erkannt“ heißt nicht, dass ein Schalter frei ist: Prüf dein Modell immer vor dem Flug.
+
+***
+
 # 27.1.0-dev7
 
 Development snapshot of **XSwitchMap**.

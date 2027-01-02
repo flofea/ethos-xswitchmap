@@ -22,7 +22,7 @@ Mitgeliefert wird eine neutrale Zeichnung. Mit einem eigenen Foto siehst du dein
 ## Foto auf den Sender kopieren
 
 1. Sender per USB verbinden.
-2. Datei nach `LOGS:/schalterplan/foto/` kopieren. Fehlt der Ordner, leg ihn an.
+2. Datei nach `LOGS:/xswitchmap/foto/` kopieren. Fehlt der Ordner, leg ihn an.
 3. Sender neu starten.
 
 Liegen JPG und PNG gleichzeitig dort, nimmt das Widget das JPG.
@@ -48,7 +48,7 @@ Schalter, die auf dem Foto nicht zu sehen sind, lässt du aus. Ohne Punkt fehlt 
 
 | Datei | Inhalt |
 |---|---|
-| `LOGS:/schalterplan/foto/x20rs.jpg` | Dein Foto |
-| `LOGS:/schalterplan/foto/punkte_<sender>.lua` | Die Punkte, sie gelten für alle Modelle |
+| `LOGS:/xswitchmap/foto/x20rs.jpg` | Dein Foto |
+| `LOGS:/xswitchmap/foto/punkte_<sender>.lua` | Die Punkte, sie gelten für alle Modelle |
 
 Zurück zur Zeichnung: beide Dateien löschen und den Sender neu starten.

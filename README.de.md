@@ -54,8 +54,8 @@ Basiert auf dem [Ethos Lua VS Code template](https://github.com/FrSkyRC/ethos-lu
 2. **Ethos: Set Simulator** → Sender wählen.
 3. Run and Debug → **Deploy & Launch [SIM]**.
 
-Der Code liegt in `src/xswitchmap/`, die Texte in `i18n/`. Ein Tag wie `release/1.0.0` baut und veröffentlicht die Zip-Dateien.
+Der Code liegt in `src/xswitchmap/`, die Texte in `i18n/`. Ein Tag wie `release/27.1.0` baut und veröffentlicht die Zip-Dateien.
 
 ## Lizenz
 
-Die Kennungen sind aus der Schrift [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) gezeichnet (SIL Open Font License). Das Widget (`src/`, `i18n/`, `docs/`) steht unter der [MIT-Lizenz](LICENSE), ausgenommen die Senderfotos in `docs/` (Fotos: © FrSky). FrSky, X18 und X20RS sind Namen von FrSky, dies ist kein offizielles FrSky-Projekt. Die Werkzeuge zum Bauen und Übertragen (`.vscode/`, `bin/`, `.github/`) stammen aus dem oben verlinkten FrSky-Template.
+Die Kennungen sind aus der Schrift [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) gezeichnet (SIL Open Font License). Das Widget (`src/`, `i18n/`, `docs/`) hat derzeit keine Open-Source-Lizenz. Senderfotos in `docs/`: © FrSky. FrSky, X18 und X20RS sind Namen von FrSky, dies ist kein offizielles FrSky-Projekt. Die Werkzeuge zum Bauen und Übertragen (`.vscode/`, `bin/`, `.github/`) stammen aus dem oben verlinkten FrSky-Template.

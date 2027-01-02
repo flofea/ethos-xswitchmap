@@ -6,7 +6,7 @@
   "introduction": "Your RC Switch Configuration Map. Deine Schalter- und Funktionsübersicht.",
   "releaseNotes": {
     "format": "markdown",
-    "content": "## 27.1.0-dev1\n- Development snapshot of the current project state. Not a stable release."
+    "content": "## 27.1.0-RC1\n- First release candidate. Tested in the simulator only, not yet on a real radio."
   },
   "folder": "xswitchmap",
   "files": [

@@ -52,8 +52,8 @@ Based on the [Ethos Lua VS Code template](https://github.com/FrSkyRC/ethos-lua-v
 2. **Ethos: Set Simulator** → choose your radio.
 3. Run and Debug → **Deploy & Launch [SIM]**.
 
-The code is in `src/xswitchmap/`, the texts are in `i18n/`. A tag such as `release/1.0.0` builds and publishes the zips.
+The code is in `src/xswitchmap/`, the texts are in `i18n/`. A tag such as `release/27.1.0` builds and publishes the zips.
 
 ## License
 
-The letters are drawn from the [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) typeface (SIL Open Font License). The widget (`src/`, `i18n/`, `docs/`) is released under the [MIT License](LICENSE), except for the radio photos shown in `docs/` (photos: © FrSky). FrSky, X18 and X20RS are names of FrSky; this is not an official FrSky project. The build and deploy tooling (`.vscode/`, `bin/`, `.github/`) comes from the FrSky template linked above.
+The letters are drawn from the [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) typeface (SIL Open Font License). The widget (`src/`, `i18n/`, `docs/`) currently has no open-source license. Radio photos shown in `docs/`: © FrSky. FrSky, X18 and X20RS are names of FrSky; this is not an official FrSky project. The build and deploy tooling (`.vscode/`, `bin/`, `.github/`) comes from the FrSky template linked above.

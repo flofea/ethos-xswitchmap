@@ -74,7 +74,7 @@ jobs:
 
       - name: Build package
         run: |
-          python bin/package/build_package.py --lang '${{ matrix.lang }}' \\
+          python bin/package/build_package.py --lang '${{ matrix.lang }}' \
             --artifact-version '${{ env.GIT_VER }}' --release-notes-file Notes.md --output-dir dist
 
       - name: Validate ethos_lua_manifest.json
@@ -118,7 +118,8 @@ jobs:
           echo "GIT_VER=$VER" >> "$GITHUB_ENV"
           echo "GH_TYPE=$TYPE" >> "$GITHUB_ENV"
           echo "GH_FLAGS=$FLAGS" >> "$GITHUB_ENV"
-          echo "PROJECT=$(python -c 'import json;print(json.load(open(\".vscode/deploy.json\"))[\"tgt_name\"])')" >> "$GITHUB_ENV"
+          PROJECT=$(python -c "import json; print(json.load(open('.vscode/deploy.json'))['tgt_name'])")
+          echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
 
       - uses: actions/download-artifact@v4
         with:
@@ -141,7 +142,7 @@ jobs:
             gh release upload "$TAG" dist/*.zip --clobber
             gh release edit "$TAG" --title "$TITLE" --notes-file Notes.md ${{ env.GH_FLAGS }}
           else
-            gh release create "$TAG" dist/*.zip \\
+            gh release create "$TAG" dist/*.zip \
               --title "$TITLE" \
               --notes-file Notes.md ${{ env.GH_FLAGS }}
           fi

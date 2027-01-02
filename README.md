@@ -56,4 +56,4 @@ The code is in `src/xswitchmap/`, the texts are in `i18n/`. A tag such as `relea
 
 ## License
 
-The letters are drawn from the [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) typeface (SIL Open Font License). The widget (`src/`, `i18n/`, `docs/`) currently has no open-source license. Radio photos shown in `docs/`: © FrSky. FrSky, X18 and X20RS are names of FrSky; this is not an official FrSky project. The build and deploy tooling (`.vscode/`, `bin/`, `.github/`) comes from the FrSky template linked above.
+The letters are drawn from the [Saira Condensed](https://fonts.google.com/specimen/Saira+Condensed) typeface (SIL Open Font License). Photos shown in `docs/` (photos: © FrSky). FrSky, X18 and X20RS are names of FrSky; this is not an official FrSky project. The build and deploy tooling (`.vscode/`, `bin/`, `.github/`) comes from the FrSky template linked above.

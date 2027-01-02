@@ -1,4 +1,4 @@
-# XSwitchMap: FrSky Ethos LUA Widget [Download](https://github.com/flofea/ethos-xswitchmap/releases)
+# XSwitchMap: FrSky Ethos LUA Widget [Get it](https://github.com/flofea/ethos-xswitchmap/releases)
 
 **Your RC Switch Configuration Map**
 
